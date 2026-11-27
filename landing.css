@@ -1,0 +1,236 @@
+/* ==========================================================================
+   AI견적 비서 공식 홈페이지 — 메인페이지 전용 디자인 시스템 (landing.css)
+   STEP 01: Scoped Design System & Complete Isolation Architecture
+   * 본 스타일시트는 index.html (.main-landing) 전용이며,
+     /support/, /privacy/ 등 보호 대상 법적 페이지에는 일체 로드되지 않습니다.
+   * 전역 :root 오염 없이 .main-landing 네임스페이스 내에 토큰을 정의합니다.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Scoped Design Tokens (.main-landing)
+   -------------------------------------------------------------------------- */
+.main-landing {
+  /* [Color Tokens] */
+  --landing-white: #FFFFFF;
+  --landing-soft-gray: #F6F7F8;
+  --landing-charcoal: #292929;
+  --landing-deep-black: #181818;
+  --landing-primary: #1769DC;          /* 앱 대표 로열 블루 (포인트 및 핵심 CTA) */
+  --landing-primary-hover: #1355B5;
+  --landing-primary-glow: rgba(23, 105, 220, 0.22);
+  --landing-navy: #0F2544;
+  --landing-text-primary: #171717;     /* 라이트 배경 주 텍스트 */
+  --landing-text-secondary: #64748B;   /* 라이트 배경 보조 텍스트 */
+  --landing-text-dark-primary: #FFFFFF;  /* 차콜/블랙 배경 주 텍스트 */
+  --landing-text-dark-secondary: #C5C5C5;/* 차콜/블랙 배경 보조 텍스트 */
+  --landing-border-light: #E2E8F0;     /* 라이트 보더 */
+  --landing-border-dark: #424242;      /* 다크 보더 */
+
+  /* [Status Badge Tokens] */
+  --landing-chip-free-bg: #E6F4EA;
+  --landing-chip-free-color: #137333;
+  --landing-chip-pro-bg: #FEF7E0;
+  --landing-chip-pro-color: #B06000;
+  --landing-chip-link-bg: #EEF2FF;
+  --landing-chip-link-color: #4F46E5;
+
+  /* [Typography Tokens] */
+  --landing-font-sans: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --landing-hero-h1: clamp(52px, 5.2vw, 64px);
+  --landing-section-h2: clamp(38px, 4vw, 48px);
+  --landing-section-h3: 24px;
+  --landing-body: 17.5px;
+  --landing-caption: 13.5px;
+  --landing-line-height-body: 1.68;
+  --landing-line-height-heading: 1.25;
+
+  /* [Layout Tokens] */
+  --landing-max-width: 1200px;
+  --landing-side-padding: 40px;
+  --landing-section-padding-y: 130px;  /* 110~150px */
+  --landing-transition-radius: 56px;   /* 48~64px 섹션 전환 라운딩 */
+
+  /* [Phone Mockup Tokens] */
+  --landing-mockup-width: 290px;       /* 270~320px */
+  --landing-mockup-frame: #181818;
+  --landing-mockup-radius: 40px;       /* 36~44px */
+  --landing-mockup-bezel: 10px;
+  --landing-mockup-shadow: 0 28px 64px -12px rgba(0, 0, 0, 0.35);
+
+  /* [Component Border Radii] */
+  --landing-radius-sm: 10px;
+  --landing-radius-md: 18px;
+  --landing-radius-lg: 24px;
+  --landing-radius-pill: 9999px;
+
+  /* [Motion & Transitions] */
+  --landing-ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --landing-duration-fast: 0.18s;
+  --landing-duration-normal: 0.3s;
+}
+
+/* 모바일 뷰포트 토큰 조정 (768px 이하) */
+@media (max-width: 768px) {
+  .main-landing {
+    --landing-hero-h1: clamp(32px, 8vw, 38px);
+    --landing-section-h2: clamp(26px, 6.5vw, 32px);
+    --landing-section-h3: 20px;
+    --landing-body: 15.5px;
+    --landing-caption: 12.5px;
+    --landing-side-padding: 20px;
+    --landing-section-padding-y: 76px;   /* 64~88px */
+    --landing-transition-radius: 28px;   /* 24~32px */
+    --landing-mockup-width: 230px;       /* 210~250px */
+    --landing-mockup-radius: 34px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Isolation Helper Classes (후속 STEP 전용 규격 프리뷰)
+   * 기존 index.html의 구조에 간섭하지 않도록 landing- 접두사로 완전 격리
+   -------------------------------------------------------------------------- */
+
+/* 중앙 컨테이너 */
+.main-landing .landing-container {
+  width: 100%;
+  max-width: var(--landing-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--landing-side-padding);
+  padding-right: var(--landing-side-padding);
+  box-sizing: border-box;
+}
+
+/* 섹션 베이스 규격 */
+.main-landing .landing-section {
+  position: relative;
+  padding-top: var(--landing-section-padding-y);
+  padding-bottom: var(--landing-section-padding-y);
+  box-sizing: border-box;
+}
+
+/* 배경 전환 모디파이어 */
+.main-landing .landing-section-white {
+  background-color: var(--landing-white);
+  color: var(--landing-text-primary);
+}
+
+.main-landing .landing-section-soft {
+  background-color: var(--landing-soft-gray);
+  color: var(--landing-text-primary);
+}
+
+.main-landing .landing-section-charcoal {
+  background-color: var(--landing-charcoal);
+  color: var(--landing-text-dark-primary);
+}
+
+.main-landing .landing-section-black {
+  background-color: var(--landing-deep-black);
+  color: var(--landing-text-dark-primary);
+}
+
+/* 섹션 상단 라운드 트랜지션 (명암 전환용) */
+.main-landing .landing-transition-top {
+  border-top-left-radius: var(--landing-transition-radius);
+  border-top-right-radius: var(--landing-transition-radius);
+}
+
+/* 스마트폰 목업 프레임 컴포넌트 규격 */
+.main-landing .landing-phone-mockup {
+  position: relative;
+  width: var(--landing-mockup-width);
+  margin-left: auto;
+  margin-right: auto;
+  background-color: var(--landing-mockup-frame);
+  border-radius: var(--landing-mockup-radius);
+  padding: var(--landing-mockup-bezel);
+  box-shadow: var(--landing-mockup-shadow);
+  box-sizing: border-box;
+}
+
+.main-landing .landing-phone-screen {
+  position: relative;
+  border-radius: calc(var(--landing-mockup-radius) - var(--landing-mockup-bezel));
+  overflow: hidden;
+  background-color: #000000;
+}
+
+.main-landing .landing-phone-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 실제 앱 화면 강조용 Floating UI 카드 규격 */
+.main-landing .landing-floating-ui {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--landing-border-light);
+  border-radius: var(--landing-radius-md);
+  padding: 14px 18px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+  color: var(--landing-text-primary);
+  font-size: var(--landing-body);
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+.main-landing .landing-floating-ui-dark {
+  background: rgba(30, 30, 30, 0.92);
+  border-color: var(--landing-border-dark);
+  color: var(--landing-text-dark-primary);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+/* 기능별 연결 얇은 점선 (Connector) */
+.main-landing .landing-connector {
+  border-top: 1.5px dashed rgba(100, 116, 139, 0.4);
+}
+
+.main-landing .landing-connector-vertical {
+  border-left: 1.5px dashed rgba(100, 116, 139, 0.4);
+}
+
+.main-landing .landing-connector-light {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   3. Workflow Showcase Tokens & Rules (추가 가로형 레퍼런스 규격)
+   * 견적서 작성 및 다음 서류 만들기 섹션 전용
+   -------------------------------------------------------------------------- */
+.main-landing .landing-workflow-container {
+  width: 100%;
+  max-width: var(--landing-max-width);
+  margin: 0 auto;
+}
+
+.main-landing .landing-workflow-track {
+  display: flex;
+  width: 100%;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.main-landing .landing-workflow-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* 모바일에만 독립적 가로 스와이프 및 Scroll Snap 활성화 */
+  .main-landing .landing-workflow-track {
+    scroll-snap-type: x mandatory;
+    padding-left: var(--landing-side-padding);
+    padding-right: var(--landing-side-padding);
+  }
+
+  .main-landing .landing-workflow-slide {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
+}
