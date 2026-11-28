@@ -272,27 +272,27 @@
                       </div>
                       <p class="business-slot-desc">실제 앱 화면 삽입 영역</p>
 
-                      <!-- 입력 폼 플레이스홀더 카드 -->
+                      <!-- 입력 폼 플레이스홀더 카드 (오류 교정: bar-wrap 적용으로 우측 경계 준수) -->
                       <div class="business-screen-card">
                         <div class="business-field-row">
                           <span class="business-field-label">등록번호</span>
-                          <div class="business-field-bar bar-w85"></div>
+                          <div class="business-field-bar-wrap"><div class="business-field-bar bar-w85"></div></div>
                         </div>
                         <div class="business-field-row">
                           <span class="business-field-label">상호명</span>
-                          <div class="business-field-bar bar-w70"></div>
+                          <div class="business-field-bar-wrap"><div class="business-field-bar bar-w70"></div></div>
                         </div>
                         <div class="business-field-row">
                           <span class="business-field-label">대표자</span>
-                          <div class="business-field-bar bar-w50"></div>
+                          <div class="business-field-bar-wrap"><div class="business-field-bar bar-w50"></div></div>
                         </div>
                         <div class="business-field-row">
                           <span class="business-field-label">사업장</span>
-                          <div class="business-field-bar bar-w85"></div>
+                          <div class="business-field-bar-wrap"><div class="business-field-bar bar-w85"></div></div>
                         </div>
                         <div class="business-field-row">
                           <span class="business-field-label">업태/종목</span>
-                          <div class="business-field-bar bar-w70"></div>
+                          <div class="business-field-bar-wrap"><div class="business-field-bar bar-w70"></div></div>
                         </div>
                       </div>
 
@@ -359,6 +359,163 @@
                 <span class="business-feature-text">회사 도장 등록</span>
               </li>
             </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         섹션 3: 문자 캡처 인식 (Smart Capture)
+         STEP 05 — Reverse Desktop Layout & Replaceable Image Slots
+         ====================================================================== -->
+    <section class="landing-smart-capture" id="smart-capture" aria-label="문자 캡처 인식 기능 소개">
+      <div class="landing-capture-container">
+        <div class="landing-capture-grid">
+          
+          <!-- 카피 및 기능 안내 영역 (PC 좌측 약 46%: 모바일에서는 상단 카피 / 하단 체크리스트) -->
+          <div class="landing-capture-content">
+            <div class="capture-copy-top">
+              <span class="capture-eyebrow">02 / SMART CAPTURE</span>
+              <h2 class="capture-title">
+                고객에게 받은 문자,<br>
+                다시 입력하지<br>
+                마세요.
+              </h2>
+              <p class="capture-desc">
+                고객 문의 문자를 캡처하고,<br>
+                필요한 고객 정보를 간편하게 입력하세요.
+              </p>
+            </div>
+
+            <!-- 체크리스트 -->
+            <ul class="capture-features-list">
+              <li class="capture-feature-item">
+                <span class="capture-check-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="9 12 12 15 16 9"></polyline>
+                  </svg>
+                </span>
+                <span class="capture-feature-text">문자 캡처 이미지 불러오기</span>
+              </li>
+              <li class="capture-feature-item">
+                <span class="capture-check-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="9 12 12 15 16 9"></polyline>
+                  </svg>
+                </span>
+                <span class="capture-feature-text">고객 정보 자동 입력</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 비주얼 영역 (PC 우측 약 54%: 스마트폰 목업 + Floating Cards + 3종 이미지 교체 슬롯) -->
+          <div class="landing-capture-visual">
+            <div class="capture-mockup-stage">
+              
+              <!-- 점선 커넥터 1: 좌측 상단 (고객에게 받은 문자 -> 폰으로 연결) -->
+              <div class="capture-connector connector-source" aria-hidden="true">
+                <span class="capture-connector-label">고객에게 받은 문자</span>
+                <div class="capture-connector-line line-source"></div>
+              </div>
+
+              <!-- Floating Card 1: 고객 문의 문자 (슬롯 02: capture-message-source) -->
+              <div class="capture-card-source" data-slot="capture-message-source" aria-label="고객 문의 문자 캡처 이미지">
+                <div class="capture-card-head">
+                  <span class="capture-card-num-badge">02</span>
+                  <strong class="capture-card-title">고객 문의 문자</strong>
+                </div>
+                <p class="capture-card-sub">실제 문자 캡처 이미지</p>
+                <div class="capture-message-bubble" aria-hidden="true">
+                  <div class="capture-card-line bar-w85"></div>
+                  <div class="capture-card-line bar-w70"></div>
+                  <div class="capture-card-line bar-w50"></div>
+                </div>
+              </div>
+
+              <!-- 스마트폰 목업 디바이스 (슬롯 01: capture-app-main) -->
+              <div class="capture-phone-device" role="img" aria-label="AI견적 비서 앱 문자 캡처 인식 화면 목업">
+                <div class="capture-phone-speaker" aria-hidden="true"></div>
+                
+                <!-- 화면 내부 UI (독립 교체 슬롯: assets/capture-app-main.png 지원) -->
+                <div class="capture-phone-screen" data-slot="capture-app-main">
+                  <div class="capture-screen-ui" data-preview-mode="true">
+                    <div class="capture-screen-header">
+                      <span class="capture-screen-header-title">문자 캡처 인식</span>
+                    </div>
+                    <div class="capture-screen-body">
+                      <div class="capture-screen-badge-row">
+                        <span class="capture-slot-num-badge">01</span>
+                        <span class="capture-slot-num-text">실제 앱 화면</span>
+                      </div>
+                      <p class="capture-slot-desc">문자 캡처 인식 과정</p>
+
+                      <!-- 문자 캡처 미리보기 박스 -->
+                      <div class="capture-preview-box">
+                        <div class="capture-preview-tag">캡처 이미지 영역</div>
+                        <div class="capture-preview-lines">
+                          <div class="capture-mini-bar bar-w80"></div>
+                          <div class="capture-mini-bar bar-w60"></div>
+                        </div>
+                      </div>
+
+                      <!-- 인식된 고객 정보 필드 카드 -->
+                      <div class="capture-screen-card">
+                        <div class="capture-card-inner-title">인식된 고객 정보</div>
+                        <div class="capture-field-row">
+                          <span class="capture-field-label">고객명</span>
+                          <div class="capture-field-bar-wrap"><div class="capture-field-bar bar-w60"></div></div>
+                        </div>
+                        <div class="capture-field-row">
+                          <span class="capture-field-label">연락처</span>
+                          <div class="capture-field-bar-wrap"><div class="capture-field-bar bar-w85"></div></div>
+                        </div>
+                        <div class="capture-field-row">
+                          <span class="capture-field-label">현장주소</span>
+                          <div class="capture-field-bar-wrap"><div class="capture-field-bar bar-w70"></div></div>
+                        </div>
+                      </div>
+
+                      <!-- 하단 견적서 자동 반영 버튼 -->
+                      <div class="capture-screen-action">
+                        <span>견적서 자동 반영</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 점선 커넥터 2: 우측 하단 (폰 -> 인식 결과 확인으로 연결) -->
+              <div class="capture-connector connector-result" aria-hidden="true">
+                <span class="capture-connector-label">인식 결과 확인</span>
+                <div class="capture-connector-line line-result"></div>
+              </div>
+
+              <!-- Floating Card 2: 고객 정보 입력 결과 (슬롯 03: capture-result-detail) -->
+              <div class="capture-card-result" data-slot="capture-result-detail" aria-label="고객 정보 입력 결과 확대">
+                <div class="capture-card-head">
+                  <span class="capture-card-num-badge">03</span>
+                  <strong class="capture-card-title">고객 정보 입력 결과</strong>
+                </div>
+                <p class="capture-card-sub">실제 앱 화면 확대</p>
+                <div class="capture-result-card-body" aria-hidden="true">
+                  <div class="capture-result-row">
+                    <span class="capture-check-bullet">✔</span>
+                    <div class="capture-card-line bar-w80"></div>
+                  </div>
+                  <div class="capture-result-row">
+                    <span class="capture-check-bullet">✔</span>
+                    <div class="capture-card-line bar-w60"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 하단 캡션 -->
+              <div class="capture-visual-caption">문자 캡처부터 고객 정보 입력까지</div>
+
+            </div>
           </div>
 
         </div>
