@@ -663,6 +663,175 @@
 
       </div>
     </section>
+
+    <!-- ======================================================================
+         섹션 5: 도장 날인 및 PDF 견적서 발행 (Stamp & PDF Export)
+         STEP 07 — Multi-Asset Showcase & A4 PDF Estimate Visual
+         ====================================================================== -->
+    <section class="landing-stamp-pdf-export" id="stamp-pdf-export" aria-label="도장 날인 및 PDF 견적서 발행 기능 소개">
+      <div class="landing-stamp-container">
+
+        <!-- 모바일 전용 상단 헤더 (PC에서는 숨김) -->
+        <div class="stamp-mobile-header">
+          <span class="stamp-eyebrow">04 / STAMP & PDF EXPORT</span>
+          <h2 class="stamp-title">
+            도장 날인부터<br>
+            PDF 발행까지,<br>
+            한 번에 끝내세요.
+          </h2>
+          <p class="stamp-desc">
+            작성한 견적서에 회사 도장을 넣고,<br>
+            PDF 파일로 저장하고 공유하세요.
+          </p>
+        </div>
+
+        <div class="stamp-pdf-grid">
+
+          <!-- 좌측: 복합 비주얼 영역 (스마트폰 + A4 견적서 + 2종 Floating UI) -->
+          <div class="stamp-pdf-visual-col">
+            <div class="stamp-pdf-composite-stage" role="img" aria-label="스마트폰 견적서 미리보기 및 완성된 A4 PDF 견적서 문서 복합 비주얼">
+
+              <!-- 후방 좌측: 스마트폰 목업 -->
+              <div class="stamp-phone-mockup">
+                <div class="stamp-phone-speaker" aria-hidden="true"></div>
+                <div class="stamp-phone-screen" data-slot="export-app-main">
+                  <div class="stamp-phone-app-header">견적서 미리보기</div>
+                  <div class="stamp-phone-doc-preview">
+                    <div class="stamp-phone-doc-title">견 적 서</div>
+                    <div class="stamp-phone-doc-lines">
+                      <span class="stamp-phone-line l-80"></span>
+                      <span class="stamp-phone-line l-60"></span>
+                    </div>
+                    <div class="stamp-phone-doc-table">
+                      <div class="stamp-phone-table-header"></div>
+                      <div class="stamp-phone-table-row"></div>
+                      <div class="stamp-phone-table-row"></div>
+                    </div>
+                    <div class="stamp-phone-doc-stamp" aria-hidden="true">
+                      <span>도장</span>
+                    </div>
+                  </div>
+                  <div class="stamp-phone-pdf-btn">PDF 발행</div>
+                </div>
+              </div>
+
+              <!-- Floating UI 01: 회사 도장 날인 -->
+              <div class="stamp-floating-card stamp-card-seal" data-slot="export-stamp-detail">
+                <div class="stamp-card-title">회사 도장 날인</div>
+                <div class="stamp-seal-badge" aria-hidden="true">
+                  <div class="stamp-seal-circle">
+                    <span>도장</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 전방 우측: A4 PDF 견적서 문서 (210:297 비율) -->
+              <div class="stamp-a4-document" data-slot="export-pdf-document">
+                <div class="stamp-a4-inner">
+                  <div class="stamp-a4-header">
+                    <h3 class="stamp-a4-title">견 적 서</h3>
+                  </div>
+
+                  <!-- 사업자 및 고객 정보 라인 -->
+                  <div class="stamp-a4-info-grid">
+                    <div class="stamp-a4-info-col">
+                      <span class="stamp-a4-line l-80"></span>
+                      <span class="stamp-a4-line l-60"></span>
+                      <span class="stamp-a4-line l-90"></span>
+                    </div>
+                    <div class="stamp-a4-info-col">
+                      <span class="stamp-a4-line l-70"></span>
+                      <span class="stamp-a4-line l-85"></span>
+                      <span class="stamp-a4-line l-50"></span>
+                    </div>
+                  </div>
+
+                  <!-- 품목 테이블 형태 -->
+                  <div class="stamp-a4-table">
+                    <div class="stamp-a4-thead">
+                      <div class="stamp-a4-th w-40"></div>
+                      <div class="stamp-a4-th w-20"></div>
+                      <div class="stamp-a4-th w-20"></div>
+                      <div class="stamp-a4-th w-20"></div>
+                    </div>
+                    <div class="stamp-a4-tbody">
+                      <div class="stamp-a4-tr"><div class="stamp-a4-td w-40"></div><div class="stamp-a4-td w-20"></div><div class="stamp-a4-td w-20"></div><div class="stamp-a4-td w-20"></div></div>
+                      <div class="stamp-a4-tr"><div class="stamp-a4-td w-40"></div><div class="stamp-a4-td w-20"></div><div class="stamp-a4-td w-20"></div><div class="stamp-a4-td w-20"></div></div>
+                      <div class="stamp-a4-tr"><div class="stamp-a4-td w-40"></div><div class="stamp-a4-td w-20"></div><div class="stamp-a4-td w-20"></div><div class="stamp-a4-td w-20"></div></div>
+                    </div>
+                  </div>
+
+                  <!-- 합계 금액 강조 영역 -->
+                  <div class="stamp-a4-total-bar">
+                    <span class="stamp-a4-total-label">합계</span>
+                    <strong class="stamp-a4-total-amount">1,650,000원</strong>
+                  </div>
+
+                  <!-- A4 문서 위 붉은색 회사 도장 -->
+                  <div class="stamp-a4-seal-stamp" aria-hidden="true">
+                    <div class="stamp-red-circle">
+                      <span>도장</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating UI 02: 견적서 발행 완료 -->
+              <div class="stamp-floating-card stamp-card-export" data-slot="export-share-detail">
+                <div class="stamp-card-pdf-icon" aria-hidden="true">PDF</div>
+                <div class="stamp-card-export-text">
+                  <div class="stamp-card-title">견적서 발행 완료</div>
+                  <div class="stamp-card-sub">PDF 저장 및 공유</div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- 모바일 전용 비주얼 캡션 (디자인 검수용) -->
+            <p class="stamp-visual-caption" aria-hidden="true">견적서 발행 디자인 프리뷰</p>
+          </div>
+
+          <!-- 우측: 텍스트 콘텐츠 영역 (PC) -->
+          <div class="stamp-pdf-text-col">
+            <div class="stamp-desktop-header">
+              <span class="stamp-eyebrow">04 / STAMP & PDF EXPORT</span>
+              <h2 class="stamp-title">
+                도장 날인부터<br>
+                PDF 발행까지,<br>
+                한 번에 끝내세요.
+              </h2>
+              <p class="stamp-desc">
+                작성한 견적서에 회사 도장을 넣고,<br>
+                PDF 파일로 저장하고 공유하세요.
+              </p>
+            </div>
+
+            <!-- 체크리스트 -->
+            <ul class="stamp-checklist">
+              <li>
+                <span class="checklist-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="9 12 12 15 16 9"></polyline>
+                  </svg>
+                </span>
+                <span>회사 도장 날인</span>
+              </li>
+              <li>
+                <span class="checklist-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="9 12 12 15 16 9"></polyline>
+                  </svg>
+                </span>
+                <span>PDF 견적서 저장 및 공유</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
   </div>
 
     <!-- ======================================================================

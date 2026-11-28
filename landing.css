@@ -3391,5 +3391,781 @@
   }
 }
 
+/* ==========================================================================
+   섹션 5: 도장 날인 및 PDF 견적서 발행 (STEP 07 — Stamp & PDF Export)
+   ========================================================================== */
+
+.main-landing .landing-stamp-pdf-export {
+  padding: 60px 0 60px 0;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.main-landing .landing-stamp-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.main-landing .stamp-pdf-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+  position: relative;
+}
+
+/* 좌측: 복합 비주얼 영역 */
+.main-landing .stamp-pdf-visual-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  width: 100%;
+}
+
+.main-landing .stamp-pdf-composite-stage {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  height: 480px;
+  margin: 0 auto;
+}
+
+/* 스마트폰 목업 (후방 좌측) */
+.main-landing .stamp-phone-mockup {
+  position: absolute;
+  left: 16px;
+  bottom: 30px;
+  width: 200px;
+  background: #181818;
+  border-radius: 30px;
+  padding: 7px;
+  box-shadow: 0 20px 48px -8px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+.main-landing .stamp-phone-speaker {
+  width: 40px;
+  height: 4px;
+  background: #333333;
+  border-radius: 2px;
+  margin: 4px auto 8px auto;
+}
+
+.main-landing .stamp-phone-screen {
+  background: #F8FAFC;
+  border-radius: 24px;
+  overflow: hidden;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.main-landing .stamp-phone-app-header {
+  background: #1E293B;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  padding: 8px 4px;
+  letter-spacing: 0.02em;
+}
+
+.main-landing .stamp-phone-doc-preview {
+  padding: 12px 10px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.main-landing .stamp-phone-doc-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: #334155;
+  text-align: center;
+  letter-spacing: 0.2em;
+  margin-bottom: 8px;
+}
+
+.main-landing .stamp-phone-doc-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.main-landing .stamp-phone-line {
+  height: 4px;
+  background: #E2E8F0;
+  border-radius: 2px;
+}
+
+.main-landing .stamp-phone-line.l-80 { width: 80%; }
+.main-landing .stamp-phone-line.l-60 { width: 60%; }
+
+.main-landing .stamp-phone-doc-table {
+  border: 1px solid #E2E8F0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.main-landing .stamp-phone-table-header {
+  height: 12px;
+  background: #F1F5F9;
+}
+
+.main-landing .stamp-phone-table-row {
+  height: 12px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.main-landing .stamp-phone-doc-stamp {
+  position: absolute;
+  right: 14px;
+  bottom: 8px;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid #EF4444;
+  border-radius: 50%;
+  color: #EF4444;
+  font-size: 8px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-10deg);
+  opacity: 0.85;
+}
+
+.main-landing .stamp-phone-pdf-btn {
+  background: #1769DC;
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+  padding: 7px 0;
+  border-radius: 6px;
+  margin: auto 10px 10px 10px;
+  letter-spacing: 0.02em;
+}
+
+/* Floating UI 01: 회사 도장 날인 */
+.main-landing .stamp-card-seal {
+  position: absolute;
+  left: 0;
+  top: 180px;
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  text-align: center;
+  z-index: 3;
+  box-sizing: border-box;
+}
+
+.main-landing .stamp-card-seal .stamp-card-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+
+.main-landing .stamp-seal-badge {
+  display: flex;
+  justify-content: center;
+}
+
+.main-landing .stamp-seal-circle {
+  width: 36px;
+  height: 36px;
+  border: 2px solid #EF4444;
+  border-radius: 50%;
+  color: #EF4444;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.05em;
+}
+
+/* A4 견적서 문서 (전방 우측, 210:297 비율) */
+.main-landing .stamp-a4-document {
+  position: absolute;
+  left: 175px;
+  bottom: 44px;
+  width: 250px;
+  height: 353px; /* 250 * 297 / 210 = 353.5px */
+  background: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+  padding: 22px 18px 16px 18px;
+  z-index: 2;
+}
+
+.main-landing .stamp-a4-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+
+.main-landing .stamp-a4-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.main-landing .stamp-a4-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.35em;
+  color: #1E293B;
+  margin: 0;
+}
+
+.main-landing .stamp-a4-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.main-landing .stamp-a4-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.main-landing .stamp-a4-line {
+  height: 5px;
+  background: #E2E8F0;
+  border-radius: 2.5px;
+}
+
+.main-landing .stamp-a4-line.l-80 { width: 80%; }
+.main-landing .stamp-a4-line.l-60 { width: 60%; }
+.main-landing .stamp-a4-line.l-90 { width: 90%; }
+.main-landing .stamp-a4-line.l-70 { width: 70%; }
+.main-landing .stamp-a4-line.l-85 { width: 85%; }
+.main-landing .stamp-a4-line.l-50 { width: 50%; }
+
+.main-landing .stamp-a4-table {
+  border: 1px solid #E2E8F0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.main-landing .stamp-a4-thead {
+  background: #F1F5F9;
+  display: flex;
+  padding: 5px 6px;
+  gap: 6px;
+}
+
+.main-landing .stamp-a4-th {
+  height: 6px;
+  background: #CBD5E1;
+  border-radius: 2px;
+}
+
+.main-landing .stamp-a4-th.w-40, .main-landing .stamp-a4-td.w-40 { flex: 2; }
+.main-landing .stamp-a4-th.w-20, .main-landing .stamp-a4-td.w-20 { flex: 1; }
+
+.main-landing .stamp-a4-tbody {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-landing .stamp-a4-tr {
+  display: flex;
+  padding: 5px 6px;
+  gap: 6px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.main-landing .stamp-a4-td {
+  height: 5px;
+  background: #E2E8F0;
+  border-radius: 2px;
+}
+
+.main-landing .stamp-a4-total-bar {
+  background: #F0F7FF;
+  border: 1px solid #BAE6FD;
+  border-radius: 6px;
+  padding: 7px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.main-landing .stamp-a4-total-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0284C7;
+}
+
+.main-landing .stamp-a4-total-amount {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0284C7;
+}
+
+.main-landing .stamp-a4-seal-stamp {
+  position: absolute;
+  right: 16px;
+  bottom: 44px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.main-landing .stamp-a4-seal-stamp .stamp-red-circle {
+  width: 38px;
+  height: 38px;
+  border: 2px solid #EF4444;
+  border-radius: 50%;
+  color: #EF4444;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-10deg);
+  opacity: 0.9;
+}
+
+/* Floating UI 02: 견적서 발행 완료 */
+.main-landing .stamp-card-export {
+  position: absolute;
+  right: 6px;
+  bottom: 0px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 9px 13px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 4;
+  box-sizing: border-box;
+}
+
+.main-landing .stamp-card-pdf-icon {
+  background: #FEE2E2;
+  color: #DC2626;
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 4px;
+  padding: 4px 6px;
+  letter-spacing: 0.05em;
+}
+
+.main-landing .stamp-card-export-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.main-landing .stamp-card-export .stamp-card-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.2;
+}
+
+.main-landing .stamp-card-sub {
+  font-size: 10.5px;
+  color: #64748B;
+  margin-top: 2px;
+  line-height: 1.2;
+}
+
+/* 우측 텍스트 콘텐츠 */
+.main-landing .stamp-mobile-header {
+  display: none;
+}
+
+.main-landing .stamp-visual-caption {
+  display: none;
+}
+
+.main-landing .stamp-desktop-header {
+  display: block;
+}
+
+.main-landing .stamp-eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #A3A3A3;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.main-landing .stamp-title {
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: 800;
+  line-height: 1.32;
+  color: #FFFFFF;
+  margin: 0 0 18px 0;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+.main-landing .stamp-desc {
+  font-size: 16.5px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #C5C5C5;
+  margin: 0 0 28px 0;
+  word-break: keep-all;
+}
+
+.main-landing .stamp-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.main-landing .stamp-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: -0.3px;
+}
+
+.main-landing .stamp-checklist .checklist-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: #E2E8F0;
+  background: transparent;
+  border-radius: 0;
+}
+
+/* --------------------------------------------------------------------------
+   반응형 브레이크포인트 — STAMP & PDF EXPORT (STEP 07)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .main-landing .stamp-pdf-grid {
+    gap: 32px;
+  }
+
+  .main-landing .stamp-pdf-composite-stage {
+    max-width: 440px;
+    height: 440px;
+  }
+
+  .main-landing .stamp-phone-mockup {
+    width: 175px;
+    bottom: 24px;
+  }
+
+  .main-landing .stamp-phone-screen {
+    min-height: 330px;
+  }
+
+  .main-landing .stamp-a4-document {
+    left: 155px;
+    width: 220px;
+    height: 311px; /* 220 * 297 / 210 */
+    bottom: 40px;
+  }
+
+  .main-landing .stamp-a4-seal-stamp {
+    right: 14px;
+    bottom: 44px;
+  }
+
+  .main-landing .stamp-card-export {
+    right: 4px;
+    bottom: 0px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-landing .landing-stamp-pdf-export {
+    padding: 40px 0 40px 0;
+  }
+
+  .main-landing .landing-stamp-container {
+    padding: 0 20px;
+  }
+
+  .main-landing .stamp-desktop-header {
+    display: none;
+  }
+
+  .main-landing .stamp-mobile-header {
+    display: block;
+    margin-bottom: 24px;
+    text-align: left;
+  }
+
+  .main-landing .stamp-mobile-header .stamp-eyebrow {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+
+  .main-landing .stamp-pdf-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .main-landing .stamp-pdf-visual-col {
+    width: 100%;
+    align-items: center;
+  }
+
+  .main-landing .stamp-pdf-composite-stage {
+    width: 330px;
+    height: 380px;
+    margin: 0 auto;
+  }
+
+  .main-landing .stamp-phone-mockup {
+    width: 145px;
+    bottom: 38px;
+    left: 10px;
+    border-radius: 24px;
+    padding: 6px;
+  }
+
+  .main-landing .stamp-phone-screen {
+    min-height: 275px;
+    border-radius: 18px;
+  }
+
+  .main-landing .stamp-a4-document {
+    left: 125px;
+    bottom: 42px;
+    width: 180px;
+    height: 254px; /* 180 * 297 / 210 */
+    padding: 16px 12px 12px 12px;
+  }
+
+  .main-landing .stamp-a4-title {
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+
+  .main-landing .stamp-a4-info-grid {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .main-landing .stamp-a4-table {
+    margin-bottom: 10px;
+  }
+
+  .main-landing .stamp-a4-total-bar {
+    padding: 5px 8px;
+  }
+
+  .main-landing .stamp-a4-total-label {
+    font-size: 10px;
+  }
+
+  .main-landing .stamp-a4-total-amount {
+    font-size: 12px;
+  }
+
+  .main-landing .stamp-a4-seal-stamp {
+    right: 12px;
+    bottom: 42px;
+  }
+
+  .main-landing .stamp-a4-seal-stamp .stamp-red-circle {
+    width: 32px;
+    height: 32px;
+    font-size: 10px;
+  }
+
+  .main-landing .stamp-card-seal {
+    left: -6px;
+    top: 130px;
+    padding: 8px 10px;
+    border-radius: 10px;
+  }
+
+  .main-landing .stamp-card-seal .stamp-card-title {
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+
+  .main-landing .stamp-seal-circle {
+    width: 30px;
+    height: 30px;
+    font-size: 9.5px;
+  }
+
+  .main-landing .stamp-card-export {
+    right: 4px;
+    bottom: 0px;
+    padding: 8px 11px;
+    border-radius: 10px;
+  }
+
+  .main-landing .stamp-card-export .stamp-card-title {
+    font-size: 11px;
+  }
+
+  .main-landing .stamp-card-sub {
+    font-size: 9.5px;
+  }
+
+  .main-landing .stamp-visual-caption {
+    display: block;
+    font-size: 12px;
+    color: #888888;
+    text-align: center;
+    margin-top: 12px;
+    font-weight: 500;
+  }
+
+  .main-landing .stamp-pdf-text-col {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .main-landing .stamp-checklist {
+    width: 100%;
+    margin-top: 4px;
+    padding: 0;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .main-landing .stamp-checklist li {
+    font-size: 15px;
+    justify-content: flex-start;
+    width: 100%;
+    text-align: left;
+  }
+}
+
+@media (max-width: 360px) {
+  .main-landing .landing-stamp-container {
+    padding: 0 16px;
+  }
+
+  .main-landing .stamp-pdf-composite-stage {
+    width: 300px;
+    height: 350px;
+  }
+
+  .main-landing .stamp-phone-mockup {
+    width: 130px;
+    left: 6px;
+    bottom: 32px;
+  }
+
+  .main-landing .stamp-phone-screen {
+    min-height: 250px;
+  }
+
+  .main-landing .stamp-a4-document {
+    left: 112px;
+    bottom: 38px;
+    width: 160px;
+    height: 226px; /* 160 * 297 / 210 */
+  }
+
+  .main-landing .stamp-a4-seal-stamp {
+    right: 10px;
+    bottom: 38px;
+  }
+
+  .main-landing .stamp-card-seal {
+    left: -4px;
+    top: 115px;
+    transform: scale(0.92);
+    transform-origin: left top;
+  }
+
+  .main-landing .stamp-card-export {
+    right: 4px;
+    bottom: 0px;
+    transform: scale(0.92);
+    transform-origin: right bottom;
+  }
+}
+
+@media (max-width: 320px) {
+  .main-landing .stamp-title {
+    font-size: 24px;
+  }
+
+  .main-landing .stamp-pdf-composite-stage {
+    width: 276px;
+    height: 325px;
+  }
+
+  .main-landing .stamp-phone-mockup {
+    width: 120px;
+    left: 4px;
+    bottom: 28px;
+  }
+
+  .main-landing .stamp-phone-screen {
+    min-height: 230px;
+  }
+
+  .main-landing .stamp-a4-document {
+    left: 104px;
+    bottom: 34px;
+    width: 146px;
+    height: 206px; /* 146 * 297 / 210 */
+    padding: 12px 10px 10px 10px;
+  }
+
+  .main-landing .stamp-a4-seal-stamp {
+    right: 8px;
+    bottom: 34px;
+  }
+
+  .main-landing .stamp-card-seal {
+    left: -2px;
+    top: 105px;
+    transform: scale(0.85);
+    transform-origin: left top;
+  }
+
+  .main-landing .stamp-card-export {
+    right: 2px;
+    bottom: 0px;
+    transform: scale(0.85);
+    transform-origin: right bottom;
+  }
+}
+
 
 
