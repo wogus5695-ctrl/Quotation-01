@@ -56,10 +56,15 @@
 
   <main>
     <!-- ======================================================================
-         섹션 1: 신규 히어로 섹션 (New Minimalist Landing Hero)
-         STEP 03 — App-First Product Showcase with Mockup & Floating UI
+         다크 전환 래퍼: HERO(White) + BUSINESS SETUP(Charcoal #292929)
+         STEP 04 — White to Charcoal 56px Rounded Transition Architecture
          ====================================================================== -->
-    <section class="landing-hero" id="hero-cta">
+    <div class="landing-dark-transition-wrapper">
+      <!-- ======================================================================
+           섹션 1: 신규 히어로 섹션 (New Minimalist Landing Hero)
+           STEP 03 — App-First Product Showcase with Mockup & Floating UI
+           ====================================================================== -->
+      <section class="landing-hero" id="hero-cta">
       <div class="landing-hero-container">
         <!-- 텍스트 영역 (중앙 정렬) -->
         <div class="landing-hero-copy">
@@ -217,6 +222,149 @@
         </div>
       </div>
     </section>
+
+    <!-- ======================================================================
+         섹션 2: 사업자 정보 등록 (Business Setup)
+         STEP 04 — App Showcase & Replaceable Image Slots
+         ====================================================================== -->
+    <section class="landing-business-setup" id="business-setup" aria-label="사업자 정보 등록 기능 소개">
+      <div class="landing-business-container">
+        <div class="landing-business-grid">
+          
+          <!-- 비주얼 영역 (스마트폰 목업 + Floating Cards + 3종 이미지 교체 슬롯) -->
+          <div class="landing-business-visual">
+            <div class="business-mockup-stage">
+              
+              <!-- 점선 커넥터 & 라벨 (좌측 상단: 사업자 정보 관리) -->
+              <div class="business-connector" aria-hidden="true">
+                <span class="business-connector-label">사업자 정보 관리</span>
+                <div class="business-connector-line"></div>
+              </div>
+
+              <!-- Floating Card 1: 사업자 정보 확대 (슬롯 02: business-info-detail) -->
+              <div class="business-card-info" data-slot="business-info-detail" aria-label="사업자 정보 확대 화면">
+                <div class="business-card-head">
+                  <span class="business-card-num-badge">02</span>
+                  <strong class="business-card-title">사업자 정보 확대</strong>
+                </div>
+                <p class="business-card-sub">실제 화면의 일부 영역</p>
+                <div class="business-card-lines" aria-hidden="true">
+                  <div class="business-card-line bar-w90"></div>
+                  <div class="business-card-line bar-w70"></div>
+                  <div class="business-card-line bar-w80"></div>
+                </div>
+              </div>
+
+              <!-- 스마트폰 목업 디바이스 (슬롯 01: business-app-main) -->
+              <div class="business-phone-device" role="img" aria-label="AI견적 비서 앱 사업자 정보 등록 화면 목업">
+                <div class="business-phone-speaker" aria-hidden="true"></div>
+                
+                <!-- 화면 내부 UI (독립 교체 슬롯: assets/business-app-main.png 지원) -->
+                <div class="business-phone-screen" data-slot="business-app-main">
+                  <div class="business-screen-ui" data-preview-mode="true">
+                    <div class="business-screen-header">
+                      <span class="business-screen-header-title">사업자 정보</span>
+                    </div>
+                    <div class="business-screen-body">
+                      <div class="business-screen-badge-row">
+                        <span class="business-slot-num-badge">01</span>
+                        <span class="business-slot-num-text">사업자 정보 등록</span>
+                      </div>
+                      <p class="business-slot-desc">실제 앱 화면 삽입 영역</p>
+
+                      <!-- 입력 폼 플레이스홀더 카드 -->
+                      <div class="business-screen-card">
+                        <div class="business-field-row">
+                          <span class="business-field-label">등록번호</span>
+                          <div class="business-field-bar bar-w85"></div>
+                        </div>
+                        <div class="business-field-row">
+                          <span class="business-field-label">상호명</span>
+                          <div class="business-field-bar bar-w70"></div>
+                        </div>
+                        <div class="business-field-row">
+                          <span class="business-field-label">대표자</span>
+                          <div class="business-field-bar bar-w50"></div>
+                        </div>
+                        <div class="business-field-row">
+                          <span class="business-field-label">사업장</span>
+                          <div class="business-field-bar bar-w85"></div>
+                        </div>
+                        <div class="business-field-row">
+                          <span class="business-field-label">업태/종목</span>
+                          <div class="business-field-bar bar-w70"></div>
+                        </div>
+                      </div>
+
+                      <!-- 도장 등록 영역 플레이스홀더 -->
+                      <div class="business-stamp-area-preview">
+                        <span class="business-stamp-area-label">회사 도장 등록</span>
+                        <div class="business-mini-stamp-box" aria-hidden="true">인</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Card 2: 도장 등록 이미지 (슬롯 03: business-stamp-detail) -->
+              <div class="business-card-stamp" data-slot="business-stamp-detail" aria-label="회사 도장 등록 이미지">
+                <div class="business-card-head">
+                  <span class="business-card-num-badge">03</span>
+                  <strong class="business-stamp-card-title">도장 이미지</strong>
+                </div>
+                <div class="business-stamp-circle" aria-hidden="true">도장</div>
+                <span class="business-stamp-label">회사 도장 등록</span>
+                <span class="business-stamp-tag">디자인 프리뷰</span>
+              </div>
+
+              <!-- 하단 라벨 및 캡션 -->
+              <div class="business-visual-caption">사업자 정보 및 도장 등록 (디자인 프리뷰)</div>
+
+            </div>
+          </div>
+
+          <!-- 카피 및 기능 안내 영역 (모바일에서는 상단 카피 / 하단 체크리스트 분할 배치) -->
+          <div class="landing-business-content">
+            <div class="business-copy-top">
+              <span class="business-eyebrow">01 / BUSINESS SETUP</span>
+              <h2 class="business-title">
+                사업자 정보,<br>
+                처음 한 번만<br>
+                등록하세요.
+              </h2>
+              <p class="business-desc">
+                등록한 사업자 정보와 도장을<br>
+                다음 문서 작성에 활용하세요.
+              </p>
+            </div>
+
+            <!-- 체크리스트 -->
+            <ul class="business-features-list">
+              <li class="business-feature-item">
+                <span class="business-check-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="9 12 12 15 16 9"></polyline>
+                  </svg>
+                </span>
+                <span class="business-feature-text">사업자 정보 등록</span>
+              </li>
+              <li class="business-feature-item">
+                <span class="business-check-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="9 12 12 15 16 9"></polyline>
+                  </svg>
+                </span>
+                <span class="business-feature-text">회사 도장 등록</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div>
 
     <!-- ======================================================================
          섹션 2: 핵심 킬러 기능 3종 (Killer Features)
