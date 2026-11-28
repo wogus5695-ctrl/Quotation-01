@@ -234,3 +234,1322 @@
     flex-shrink: 0;
   }
 }
+
+/* --------------------------------------------------------------------------
+   4. STEP 02 — Main Landing Header & Responsive Navigation
+   * 순수 화이트 배경, 여백 중심 미니멀 제품 소개형 헤더
+   * 글래스모피즘, 블러, 그라데이션 일체 배제
+   -------------------------------------------------------------------------- */
+
+.main-landing .landing-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: #FFFFFF !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid #F1F5F9 !important;
+  box-shadow: none !important;
+}
+
+.main-landing .landing-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  max-width: var(--landing-max-width);
+  margin: 0 auto;
+  padding: 0 var(--landing-side-padding);
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* 브랜드 영역 (텍스트형 AI견적 비서) */
+.main-landing .landing-header-brand-wrap {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.main-landing .landing-header-brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: #171717;
+  cursor: pointer;
+  outline: none;
+}
+
+.main-landing .landing-header-brand:focus-visible {
+  outline: 2px solid var(--landing-primary);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.main-landing .landing-brand-text {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  color: #171717;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* 우측 그룹 (네비게이션 + CTA + 햄버거) */
+.main-landing .landing-header-right {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* PC 네비게이션 메뉴 */
+.main-landing .landing-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.main-landing .landing-header-nav a {
+  font-size: 15.5px;
+  font-weight: 550;
+  color: #475569;
+  text-decoration: none;
+  padding: 8px 0;
+  position: relative;
+  transition: color var(--landing-duration-fast) ease;
+  white-space: nowrap;
+}
+
+.main-landing .landing-header-nav a:hover {
+  color: #171717;
+}
+
+.main-landing .landing-header-nav a:focus-visible {
+  outline: 2px solid var(--landing-primary);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* 다운로드 CTA 버튼 */
+.main-landing .landing-header-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 20px;
+  background-color: #171717;
+  color: #FFFFFF !important;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 9px;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: none !important;
+  border: 1px solid transparent;
+  transition: background-color var(--landing-duration-fast) ease, transform var(--landing-duration-fast) ease;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.main-landing .landing-header-cta-btn:hover {
+  background-color: #2F2F2F;
+}
+
+.main-landing .landing-header-cta-btn:focus-visible {
+  outline: 2px solid var(--landing-primary);
+  outline-offset: 3px;
+}
+
+.main-landing .landing-cta-pc {
+  display: inline;
+}
+
+.main-landing .landing-cta-mo {
+  display: none;
+}
+
+/* 햄버거 토글 버튼 (PC에서는 기본 숨김) */
+.main-landing .landing-hamburger-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 0;
+  color: #171717;
+  cursor: pointer;
+  transition: background-color var(--landing-duration-fast) ease;
+  flex-shrink: 0;
+}
+
+.main-landing .landing-hamburger-btn:hover {
+  background-color: #F8FAFC;
+}
+
+.main-landing .landing-hamburger-btn:focus-visible {
+  outline: 2px solid var(--landing-primary);
+  outline-offset: 2px;
+}
+
+.main-landing .landing-hamburger-icon {
+  width: 22px;
+  height: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.main-landing .landing-hamburger-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #171717;
+  border-radius: 2px;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+  transform-origin: center;
+}
+
+/* 햄버거 활성화 시 'X' 애니메이션 */
+.main-landing .landing-hamburger-btn.is-active .landing-hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.main-landing .landing-hamburger-btn.is-active .landing-hamburger-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.main-landing .landing-hamburger-btn.is-active .landing-hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* 모바일 드롭다운 메뉴 */
+.main-landing .landing-mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--landing-border-light);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+  padding: 12px 20px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 999;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.main-landing .landing-mobile-menu.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.main-landing .landing-mobile-menu[hidden] {
+  display: none !important;
+}
+
+.main-landing .landing-mobile-menu-item {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #1E293B;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: background-color var(--landing-duration-fast) ease, color var(--landing-duration-fast) ease;
+}
+
+.main-landing .landing-mobile-menu-item:hover,
+.main-landing .landing-mobile-menu-item:active {
+  background-color: var(--landing-soft-gray);
+  color: var(--landing-primary);
+}
+
+/* --------------------------------------------------------------------------
+   반응형 브레이크포인트 — 모바일 헤더 (768px 이하)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .main-landing .landing-header-inner {
+    height: 64px;
+    padding: 0 var(--landing-side-padding);
+  }
+
+  .main-landing .landing-brand-text {
+    font-size: 20px;
+    letter-spacing: -0.4px;
+  }
+
+  .main-landing .landing-header-right {
+    gap: 8px;
+  }
+
+  .main-landing .landing-header-nav {
+    display: none !important;
+  }
+
+  .main-landing .landing-cta-pc {
+    display: none;
+  }
+
+  .main-landing .landing-cta-mo {
+    display: inline;
+  }
+
+  .main-landing .landing-header-cta-btn {
+    height: 38px;
+    padding: 0 14px;
+    font-size: 13.5px;
+    border-radius: 8px;
+  }
+
+  .main-landing .landing-hamburger-btn {
+    display: inline-flex;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. STEP 02-R — Responsive Containment & Mobile Viewport Stabilization
+   * 320px ~ 430px 초소형 모바일 기기에서의 가로 스크롤 및 요소 잘림 방지 방어 규칙
+   * styles.css의 미분리 기존 섹션(Hero 등) 및 sticky-bar 오버플로우 방지
+   * .main-landing 스코프 하위로 엄격하게 격리
+   -------------------------------------------------------------------------- */
+
+.main-landing {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.main-landing .landing-header {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.main-landing .landing-header-inner {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 768px 이하 모바일 환경 방어 규칙 */
+@media (max-width: 768px) {
+  .main-landing {
+    overflow-x: hidden;
+  }
+
+  .main-landing .wrap {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* 기존 Hero 섹션 콘텐츠 너비 초과 방지 */
+  .main-landing .hero-section {
+    overflow-x: hidden;
+  }
+
+  .main-landing .hero-badge-pill {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .main-landing .hero-cta-group {
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .main-landing .hero-cta-group .btn {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .main-landing .phone-mockup-frame,
+  .main-landing .phone-mockup {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* 모바일 하단 Sticky CTA 바 너비 초과 방지 */
+  .main-landing .mobile-sticky-bar {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    left: 0;
+    right: 0;
+  }
+}
+
+/* 360px 이하 소형 모바일 최적화 */
+@media (max-width: 360px) {
+  .main-landing .wrap {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .main-landing .landing-header-inner {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .main-landing .landing-brand-text {
+    font-size: 17.5px;
+    letter-spacing: -0.5px;
+  }
+
+  .main-landing .landing-header-cta-btn {
+    height: 36px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    border-radius: 7px;
+  }
+
+  .main-landing .landing-hamburger-btn {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .main-landing .hero-cta-group .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* 320px 극소형 모바일 기기 방어 */
+@media (max-width: 320px) {
+  .main-landing .wrap {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .main-landing .landing-header-inner {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .main-landing .landing-brand-text {
+    font-size: 16px;
+    letter-spacing: -0.6px;
+  }
+
+  .main-landing .landing-header-cta-btn {
+    height: 34px;
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
+
+  .main-landing .landing-header-right {
+    gap: 6px;
+  }
+
+  .main-landing .landing-hamburger-btn {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. STEP 03 / STEP 03-V — Minimalist Central Hero Section (.landing-hero)
+   * 순수 화이트 배경, 중앙 정렬형 타이포그래피, 세로형 스마트폰 목업 및 Floating UI
+   * STEP 03-V 비주얼 리파인: 슬림 세로 비율(1:1.95), 여백 25% 축소, Floating 카드 겹침/막대 잘림 교정
+   * 4개 독립 교체 이미지 슬롯(data-slot) 지원 아키텍처
+   -------------------------------------------------------------------------- */
+
+.main-landing .landing-hero {
+  position: relative;
+  background-color: #FFFFFF !important;
+  padding-top: 56px;   /* STEP 03 대비 약 26% 축소하여 1440x900 상단 가시성 극대화 */
+  padding-bottom: 52px;
+  box-sizing: border-box;
+  text-align: center;
+  width: 100%;
+}
+
+.main-landing .landing-hero-container {
+  width: 100%;
+  max-width: var(--landing-max-width, 1200px);
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* 텍스트 카피 영역 (중앙 정렬) */
+.main-landing .landing-hero-copy {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.main-landing .landing-hero-eyebrow {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #64748B;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.main-landing .landing-hero-title {
+  font-size: clamp(44px, 4.4vw, 56px);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -1.2px;
+  color: #171717;
+  margin: 0 0 16px 0;
+  word-break: keep-all;
+}
+
+.main-landing .landing-hero-desc {
+  font-size: 17.5px;
+  font-weight: 450;
+  line-height: 1.65;
+  color: #64748B;
+  margin: 0 0 24px 0;
+  word-break: keep-all;
+}
+
+.main-landing .landing-hero-mo-br {
+  display: none;
+}
+
+/* 다운로드 안내 CTA 버튼 그룹 */
+.main-landing .landing-hero-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.main-landing .landing-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 24px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 9px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--landing-duration-fast) ease, border-color var(--landing-duration-fast) ease, transform var(--landing-duration-fast) ease;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.main-landing .landing-hero-btn:focus-visible {
+  outline: 2px solid var(--landing-primary, #1769DC);
+  outline-offset: 3px;
+}
+
+.main-landing .landing-hero-btn-play {
+  background-color: #171717;
+  color: #FFFFFF !important;
+  border: 1px solid #171717;
+}
+
+.main-landing .landing-hero-btn-play:hover {
+  background-color: #2D2D2D;
+  border-color: #2D2D2D;
+}
+
+.main-landing .landing-hero-btn-apple {
+  background-color: #FFFFFF;
+  color: #171717 !important;
+  border: 1px solid #DCE1E7;
+}
+
+.main-landing .landing-hero-btn-apple:hover {
+  background-color: #F8FAFC;
+  border-color: #CBD5E1;
+}
+
+.main-landing .landing-hero-btn-icon {
+  flex-shrink: 0;
+}
+
+.main-landing .landing-hero-note {
+  font-size: 13px;
+  font-weight: 450;
+  color: #94A3B8;
+  margin: 0 0 22px 0;  /* 기존 44px에서 22px 단축하여 목업 위치 상향 조정 */
+}
+
+/* 메인 비주얼 영역 (스마트폰 목업 + Floating UI) */
+.main-landing .landing-hero-visual {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.main-landing .landing-hero-mockup-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 570px;
+  box-sizing: border-box;
+}
+
+/* 스마트폰 목업 프레임 — 세로 슬림 비율 (1:1.95) 반영 */
+.main-landing .landing-phone-device {
+  position: relative;
+  width: 280px;
+  background-color: #181818;
+  border-radius: 40px;
+  padding: 10px;
+  box-shadow: 0 28px 64px -14px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+  z-index: 2;
+  margin: 0 auto;
+}
+
+.main-landing .landing-phone-speaker {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 12px;
+  background-color: #181818;
+  border-radius: 0 0 10px 10px;
+  z-index: 10;
+}
+
+.main-landing .landing-phone-screen {
+  position: relative;
+  width: 100%;
+  min-height: 540px;
+  border-radius: 30px;
+  overflow: hidden;
+  background-color: #F8FAFC;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 화면 내부 UI — 실제 앱 이미지 인입 시 대체 가능한 슬롯 구조 */
+.main-landing .app-screen-ui {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  flex: 1;
+}
+
+.main-landing .app-screen-header {
+  background-color: #0F2544;
+  color: #FFFFFF;
+  padding: 24px 16px 14px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.main-landing .app-header-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.main-landing .app-field-tag {
+  font-size: 10px;
+  font-weight: 450;
+  color: #94A3B8;
+}
+
+.main-landing .app-screen-body {
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.main-landing .app-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.main-landing .app-card-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 8px;
+}
+
+.main-landing .app-input-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.main-landing .app-input-slot:last-child {
+  margin-bottom: 0;
+}
+
+.main-landing .app-slot-label {
+  font-size: 11px;
+  color: #94A3B8;
+  width: 38px;
+  flex-shrink: 0;
+}
+
+.main-landing .app-slot-bar {
+  height: 8px;
+  background-color: #F1F5F9;
+  border-radius: 4px;
+  flex: 1;
+}
+
+.main-landing .app-slot-bar.bar-long {
+  width: 80%;
+}
+
+.main-landing .app-slot-bar.bar-mid {
+  width: 60%;
+}
+
+.main-landing .app-slot-bar.bar-short {
+  width: 35%;
+}
+
+.main-landing .app-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.main-landing .app-item-row:last-child {
+  margin-bottom: 0;
+}
+
+.main-landing .app-total-bar {
+  background-color: #EFF6FF;
+  border: 1px solid #DBEAFE;
+  border-radius: 9px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.main-landing .app-total-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1E40AF;
+}
+
+.main-landing .app-total-value {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #1769DC;
+  letter-spacing: -0.3px;
+}
+
+.main-landing .app-action-btn {
+  background-color: #1769DC;
+  color: #FFFFFF;
+  border-radius: 9px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  margin-top: auto;
+}
+
+/* 폰 바닥 그림자 및 안내 캡션 */
+.main-landing .landing-phone-shadow {
+  width: 260px;
+  height: 20px;
+  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0) 70%);
+  border-radius: 50%;
+  margin: 16px auto 0;
+}
+
+.main-landing .landing-hero-stage-caption {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #94A3B8;
+  margin-top: 10px;
+  letter-spacing: -0.2px;
+}
+
+/* Floating UI 카드 공통 */
+.main-landing .landing-floating-card {
+  position: absolute;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  box-shadow: 0 20px 42px -10px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.02);
+  z-index: 4;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+/* 점선 커넥터 & 라벨 */
+.main-landing .landing-hero-connector {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.main-landing .connector-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748B;
+  display: block;
+  white-space: nowrap;
+}
+
+/* 커넥터 좌측 */
+.main-landing .connector-left {
+  left: 50px;
+  top: 90px;
+}
+
+.main-landing .connector-left .connector-label {
+  margin-bottom: 8px;
+}
+
+.main-landing .connector-left .connector-line {
+  width: 210px;
+  height: 54px;
+  border-top: 1.5px dashed #CBD5E1;
+  border-left: 1.5px dashed #CBD5E1;
+  border-top-left-radius: 12px;
+}
+
+/* 커넥터 우측 */
+.main-landing .connector-right {
+  right: 60px;
+  top: 130px;
+  text-align: right;
+}
+
+.main-landing .connector-right .connector-label {
+  margin-bottom: 8px;
+}
+
+.main-landing .connector-right .connector-line {
+  width: 190px;
+  height: 70px;
+  border-top: 1.5px dashed #CBD5E1;
+  border-right: 1.5px dashed #CBD5E1;
+  border-top-right-radius: 12px;
+  margin-left: auto;
+}
+
+/* Floating Card 1: 고객 정보 (막대 이탈 버그 교정) */
+.main-landing .floating-card-customer {
+  left: 45px;
+  top: 145px;
+  width: 240px;
+  padding: 16px 18px;
+}
+
+.main-landing .floating-card-customer .floating-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.main-landing .floating-card-customer .floating-card-header strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1E293B;
+  display: block;
+}
+
+.main-landing .floating-card-tag {
+  font-size: 10px;
+  font-weight: 600;
+  color: #475569;
+  background-color: #F1F5F9;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.main-landing .floating-info-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.main-landing .floating-info-row:last-child {
+  margin-bottom: 0;
+}
+
+.main-landing .floating-info-label {
+  font-size: 11.5px;
+  color: #94A3B8;
+  width: 44px;
+  flex-shrink: 0;
+}
+
+/* 막대 컨테이너 및 안전 래퍼: flex 내부에서 카드 경계 절대 이탈 금지 */
+.main-landing .floating-bar-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.main-landing .floating-placeholder-bar {
+  height: 8px;
+  background-color: #E2E8F0;
+  border-radius: 4px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.main-landing .floating-placeholder-bar.bar-medium {
+  width: 65%;
+}
+
+.main-landing .floating-placeholder-bar.bar-long {
+  width: 85%;
+}
+
+.main-landing .floating-placeholder-bar.bar-full {
+  width: 100%;
+}
+
+/* Floating Card 2: 최종 견적 금액 */
+.main-landing .floating-card-total {
+  right: 40px;
+  top: 205px;
+  width: 240px;
+  padding: 18px 20px;
+}
+
+.main-landing .floating-card-total .floating-card-caption {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #64748B;
+  margin-bottom: 6px;
+}
+
+.main-landing .floating-card-caption-tag {
+  font-size: 10.5px;
+  font-weight: 400;
+  color: #94A3B8;
+}
+
+.main-landing .floating-card-total .floating-card-price {
+  font-size: 26px;
+  font-weight: 800;
+  color: #1769DC;
+  letter-spacing: -0.6px;
+  line-height: 1.1;
+}
+
+.main-landing .floating-card-total .floating-card-price span {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Floating Card 3: 견적서 발행 (우측 하단) */
+.main-landing .floating-card-issue {
+  right: 70px;
+  bottom: 85px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.main-landing .floating-pdf-icon {
+  background-color: #F1F5F9;
+  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.main-landing .floating-pdf-text {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  margin-top: -2px;
+}
+
+.main-landing .floating-issue-info strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1E293B;
+  line-height: 1.25;
+}
+
+.main-landing .floating-issue-info span {
+  display: block;
+  font-size: 11px;
+  color: #94A3B8;
+  margin-top: 2px;
+}
+
+/* 독립 교체용 이미지 슬롯 규칙 (hero-app-main, hero-customer-info, hero-estimate-total, hero-pdf) */
+.main-landing [data-slot] img.slot-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   반응형 브레이크포인트 — HERO 태블릿 & 모바일 (STEP 03-V 교정)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .main-landing .landing-hero-connector {
+    display: none;
+  }
+
+  .main-landing .floating-card-customer {
+    left: 20px;
+    top: 120px;
+    width: 210px;
+  }
+
+  .main-landing .floating-card-total {
+    right: 20px;
+    top: 180px;
+    width: 210px;
+  }
+
+  .main-landing .floating-card-issue {
+    right: 30px;
+    bottom: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-landing .landing-hero {
+    padding-top: 32px;    /* 모바일 상단 여백 약 24% 축소 */
+    padding-bottom: 42px;
+  }
+
+  .main-landing .landing-hero-container {
+    padding: 0 16px;
+  }
+
+  .main-landing .landing-hero-eyebrow {
+    font-size: 11.5px;
+    margin-bottom: 10px;
+  }
+
+  .main-landing .landing-hero-title {
+    font-size: clamp(30px, 7.8vw, 36px);
+    line-height: 1.25;
+    letter-spacing: -0.8px;
+    margin-bottom: 12px;
+  }
+
+  .main-landing .landing-hero-desc {
+    font-size: 15px;
+    line-height: 1.55;
+    margin-bottom: 18px;
+  }
+
+  .main-landing .landing-hero-mo-br {
+    display: inline;
+  }
+
+  .main-landing .landing-hero-actions {
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .main-landing .landing-hero-btn {
+    height: 44px;
+    padding: 0 16px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+
+  .main-landing .landing-hero-note {
+    font-size: 12px;
+    margin-bottom: 18px;  /* 모바일 CTA-비주얼 간격 약 14px 축소 */
+  }
+
+  .main-landing .landing-hero-mockup-stage {
+    min-height: 460px;
+  }
+
+  /* 모바일 스마트폰 목업 — 세로 슬림 비율 반영 */
+  .main-landing .landing-phone-device {
+    width: 216px;
+    border-radius: 34px;
+    padding: 8px;
+  }
+
+  .main-landing .landing-phone-speaker {
+    width: 50px;
+    height: 10px;
+    top: 8px;
+  }
+
+  .main-landing .landing-phone-screen {
+    border-radius: 26px;
+    min-height: 420px;
+  }
+
+  .main-landing .app-screen-header {
+    padding: 18px 12px 10px;
+  }
+
+  .main-landing .app-header-title {
+    font-size: 13.5px;
+  }
+
+  .main-landing .app-screen-body {
+    padding: 10px 8px;
+    gap: 8px;
+  }
+
+  .main-landing .app-card {
+    padding: 8px 10px;
+  }
+
+  .main-landing .app-card-title {
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+
+  .main-landing .app-total-bar {
+    padding: 8px 10px;
+  }
+
+  .main-landing .app-total-value {
+    font-size: 13px;
+  }
+
+  .main-landing .app-action-btn {
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .main-landing .landing-phone-shadow {
+    width: 200px;
+    height: 16px;
+    margin-top: 14px;
+  }
+
+  /* 모바일 Floating UI 카드 겹침 교정: 폰 제목과 하단 발행 버튼을 가리지 않도록 위치 최적화 */
+  .main-landing .landing-floating-card {
+    box-shadow: 0 14px 30px -8px rgba(15, 23, 42, 0.16);
+    border-radius: 12px;
+  }
+
+  /* 고객 정보 카드: 좌측 바깥으로 전진, 폰 상단 헤더(신규 견적서) 노출 유지 */
+  .main-landing .floating-card-customer {
+    left: 4px;
+    top: 96px;
+    width: 136px;
+    padding: 10px 11px;
+  }
+
+  .main-landing .floating-card-customer .floating-card-header strong {
+    font-size: 11.5px;
+    margin-bottom: 6px;
+  }
+
+  .main-landing .floating-info-label {
+    font-size: 9.5px;
+    width: 32px;
+  }
+
+  .main-landing .floating-info-row {
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+
+  /* 견적 금액 카드: 폰 하단 합계 및 발행 버튼을 가리지 않도록 위치/너비 최적화 */
+  .main-landing .floating-card-total {
+    right: 4px;
+    top: auto;
+    bottom: 58px;
+    width: 148px;
+    padding: 11px 13px;
+  }
+
+  .main-landing .floating-card-total .floating-card-caption {
+    font-size: 10.5px;
+    margin-bottom: 3px;
+  }
+
+  .main-landing .floating-card-total .floating-card-price {
+    font-size: 16.5px;
+  }
+
+  .main-landing .floating-card-total .floating-card-price span {
+    font-size: 13px;
+  }
+
+  /* 모바일에서는 3번째 PDF 발행 카드는 시안 4-2 기준 숨김 */
+  .main-landing .floating-card-issue {
+    display: none;
+  }
+}
+
+/* 360px 이하 소형 모바일 최적화 */
+@media (max-width: 360px) {
+  .main-landing .landing-hero-container {
+    padding: 0 12px;
+  }
+
+  .main-landing .landing-hero-title {
+    font-size: 29px;
+  }
+
+  .main-landing .landing-hero-desc {
+    font-size: 14px;
+  }
+
+  .main-landing .landing-hero-btn {
+    padding: 0 12px;
+    font-size: 13px;
+    height: 42px;
+  }
+
+  .main-landing .landing-hero-mockup-stage {
+    min-height: 440px;
+  }
+
+  .main-landing .landing-phone-device {
+    width: 200px;
+  }
+
+  .main-landing .landing-phone-screen {
+    min-height: 390px;
+  }
+
+  .main-landing .floating-card-customer {
+    left: 2px;
+    top: 90px;
+    width: 124px;
+    padding: 8px 9px;
+  }
+
+  .main-landing .floating-card-total {
+    right: 2px;
+    bottom: 52px;
+    width: 138px;
+    padding: 9px 11px;
+  }
+
+  .main-landing .floating-card-total .floating-card-price {
+    font-size: 15.5px;
+  }
+}
+
+/* 320px 극소형 모바일 기기 최적화 */
+@media (max-width: 320px) {
+  .main-landing .landing-hero-container {
+    padding: 0 8px;
+  }
+
+  .main-landing .landing-hero-title {
+    font-size: 26px;
+    letter-spacing: -0.6px;
+  }
+
+  .main-landing .landing-hero-desc {
+    font-size: 13.5px;
+  }
+
+  .main-landing .landing-hero-actions {
+    gap: 6px;
+  }
+
+  .main-landing .landing-hero-btn {
+    padding: 0 10px;
+    font-size: 12.5px;
+    height: 40px;
+  }
+
+  .main-landing .landing-hero-mockup-stage {
+    min-height: 410px;
+  }
+
+  .main-landing .landing-phone-device {
+    width: 184px;
+    border-radius: 28px;
+    padding: 6px;
+  }
+
+  .main-landing .landing-phone-screen {
+    min-height: 360px;
+  }
+
+  .main-landing .floating-card-customer {
+    left: 2px;
+    top: 84px;
+    width: 114px;
+    padding: 6px 8px;
+  }
+
+  .main-landing .floating-card-customer .floating-card-header strong {
+    font-size: 10px;
+    margin-bottom: 4px;
+  }
+
+  .main-landing .floating-card-total {
+    right: 2px;
+    bottom: 46px;
+    width: 128px;
+    padding: 8px 10px;
+  }
+
+  .main-landing .floating-card-total .floating-card-price {
+    font-size: 14.5px;
+  }
+}
