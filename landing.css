@@ -5739,3 +5739,101 @@
   }
 }
 
+/* ==========================================================================
+   STEP 11 — FOOTER REFINEMENT (.footer.compact-footer)
+   ========================================================================== */
+
+.footer.compact-footer {
+  background: #0B192C !important;
+  color: #94A3B8;
+  padding: 56px 0 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-brand-title {
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 850;
+  margin-bottom: 6px;
+  letter-spacing: -0.4px;
+}
+
+.footer-operator-line {
+  color: #CBD5E1 !important;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 10px !important;
+}
+
+.footer-operator-line strong {
+  display: inline !important;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+.footer-company p {
+  margin: 4px 0;
+  color: #94A3B8;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.footer-company a {
+  color: #CBD5E1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-company a:hover {
+  color: #FFFFFF;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.footer-links a {
+  color: #CBD5E1;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: #FFFFFF;
+}
+
+.footer-copy-sub {
+  font-size: 12px;
+  color: #64748B;
+}
+
+@media (max-width: 768px) {
+  .footer.compact-footer {
+    padding: 44px 0 calc(32px + 64px);
+  }
+
+  .footer-flex {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .footer-links {
+    gap: 16px;
+    font-size: 13.5px;
+  }
+
+  .footer-copy {
+    margin-top: 24px;
+    padding-top: 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
