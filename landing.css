@@ -5403,3 +5403,339 @@
   }
 }
 
+/* ==========================================================================
+   STEP 10 — REVIEWS & TRUST (.landing-trust-section)
+   ========================================================================== */
+
+.landing-trust-section {
+  background: #F8FAFC !important;
+  padding: 96px 0;
+  position: relative;
+  border-top: 1px solid #E2E8F0;
+}
+
+.landing-trust-wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.landing-trust-head {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.landing-trust-eyebrow {
+  display: inline-block;
+  font-size: 13.5px;
+  font-weight: 750;
+  color: #1D64F2;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.landing-trust-title {
+  font-size: clamp(26px, 3.8vw, 38px);
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.28;
+  margin: 0 0 12px;
+  letter-spacing: -0.6px;
+}
+
+.landing-trust-mo-only {
+  display: none;
+}
+
+.landing-trust-subtitle {
+  font-size: clamp(15px, 2vw, 17px);
+  color: #64748B;
+  line-height: 1.6;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.landing-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.landing-trust-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.landing-trust-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+.landing-trust-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #EFF6FF;
+  color: #1D64F2;
+  margin-bottom: 18px;
+  flex-shrink: 0;
+}
+
+.landing-trust-card-title {
+  font-size: 19px;
+  font-weight: 750;
+  color: #0F172A;
+  margin: 0 0 8px;
+  letter-spacing: -0.3px;
+}
+
+.landing-trust-card-desc {
+  font-size: 14.5px;
+  color: #64748B;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ==========================================================================
+   STEP 10 — FINAL CTA (.landing-final-cta-section)
+   ========================================================================== */
+
+.landing-final-cta-section {
+  background: #1E242B !important;
+  padding: 104px 0;
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+}
+
+.landing-final-cta-wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.landing-final-cta-box {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.landing-final-cta-eyebrow {
+  display: inline-block;
+  font-size: 13.5px;
+  font-weight: 750;
+  color: #60A5FA;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.landing-final-cta-title {
+  font-size: clamp(28px, 4.2vw, 42px);
+  font-weight: 850;
+  color: #FFFFFF;
+  line-height: 1.25;
+  margin: 0 0 16px;
+  letter-spacing: -0.8px;
+}
+
+.landing-final-mo-only {
+  display: none;
+}
+
+.landing-final-cta-subtitle {
+  font-size: clamp(15.5px, 2vw, 17.5px);
+  color: #94A3B8;
+  line-height: 1.6;
+  max-width: 520px;
+  margin: 0 auto 36px;
+}
+
+.landing-final-cta-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.landing-final-primary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 360px;
+  height: 56px;
+  background: #1D64F2 !important;
+  color: #FFFFFF !important;
+  font-size: 17px;
+  font-weight: 750;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 20px rgba(29, 100, 242, 0.4);
+  box-sizing: border-box;
+  border: none;
+}
+
+.landing-final-primary-btn:hover {
+  background: #1550C7 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(29, 100, 242, 0.5);
+}
+
+.landing-final-primary-btn:active {
+  transform: translateY(0);
+}
+
+.landing-final-support-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #94A3B8 !important;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 6px 12px;
+  transition: color 0.2s ease;
+}
+
+.landing-final-support-link:hover {
+  color: #FFFFFF !important;
+}
+
+.landing-final-support-link svg {
+  color: inherit;
+  flex-shrink: 0;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 768px) {
+  .landing-trust-section {
+    padding: 68px 0;
+  }
+
+  .landing-trust-wrap {
+    padding: 0 20px;
+  }
+
+  .landing-trust-mo-only {
+    display: inline;
+  }
+
+  .landing-trust-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 32px;
+  }
+
+  .landing-trust-card {
+    padding: 22px 20px;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 16px;
+    border-radius: 16px;
+  }
+
+  .landing-trust-card:hover {
+    transform: none;
+  }
+
+  .landing-trust-icon-box {
+    margin-bottom: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .landing-trust-icon-box svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .landing-trust-card-title {
+    font-size: 17px;
+    margin: 0 0 4px;
+  }
+
+  .landing-trust-card-desc {
+    font-size: 13.5px;
+  }
+
+  .landing-final-cta-section {
+    padding: 72px 0;
+  }
+
+  .landing-final-cta-wrap {
+    padding: 0 20px;
+  }
+
+  .landing-final-mo-only {
+    display: inline;
+  }
+
+  .landing-final-primary-btn {
+    max-width: 100%;
+    height: 52px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .landing-trust-section {
+    padding: 56px 0;
+  }
+
+  .landing-trust-wrap {
+    padding: 0 14px;
+  }
+
+  .landing-trust-card {
+    padding: 18px 14px;
+    gap: 12px;
+  }
+
+  .landing-trust-icon-box {
+    width: 38px;
+    height: 38px;
+  }
+
+  .landing-trust-icon-box svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .landing-trust-card-title {
+    font-size: 15.5px;
+  }
+
+  .landing-trust-card-desc {
+    font-size: 12.5px;
+  }
+
+  .landing-final-cta-section {
+    padding: 60px 0;
+  }
+
+  .landing-final-cta-wrap {
+    padding: 0 14px;
+  }
+
+  .landing-final-primary-btn {
+    height: 48px;
+    font-size: 15px;
+  }
+}
+
