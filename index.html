@@ -25,8 +25,8 @@
       <!-- 우측 영역 (PC 메뉴 + 다운로드 CTA + 모바일 햄버거) -->
       <div class="landing-header-right">
         <nav class="landing-header-nav" aria-label="메인 메뉴">
-          <a href="#killer-features">주요 기능</a>
-          <a href="#how-to-use">이용 안내</a>
+          <a href="#business-setup">주요 기능</a>
+          <a href="#workflow-showcase">이용 안내</a>
           <a href="support/">고객지원</a>
         </nav>
 
@@ -48,8 +48,8 @@
 
     <!-- 모바일 드롭다운 메뉴 (화이트 미니멀) -->
     <nav id="landing-mobile-menu" class="landing-mobile-menu" aria-label="모바일 메뉴" hidden>
-      <a href="#killer-features" class="landing-mobile-menu-item">주요 기능</a>
-      <a href="#how-to-use" class="landing-mobile-menu-item">이용 안내</a>
+      <a href="#business-setup" class="landing-mobile-menu-item">주요 기능</a>
+      <a href="#workflow-showcase" class="landing-mobile-menu-item">이용 안내</a>
       <a href="support/" class="landing-mobile-menu-item">고객지원</a>
     </nav>
   </header>
@@ -227,6 +227,7 @@
          섹션 2: 사업자 정보 등록 (Business Setup)
          STEP 04 — App Showcase & Replaceable Image Slots
          ====================================================================== -->
+    <div id="killer-features" class="legacy-anchor-compat" aria-hidden="true"></div>
     <section class="landing-business-setup" id="business-setup" aria-label="사업자 정보 등록 기능 소개">
       <div class="landing-business-container">
         <div class="landing-business-grid">
@@ -526,6 +527,7 @@
          섹션 4: 견적 업무 워크플로우 쇼케이스 (Workflow Showcase)
          STEP 06 — Multi-Device Showcase & Independent Mobile Horizontal Swipe
          ====================================================================== -->
+    <div id="how-to-use" class="legacy-anchor-compat" aria-hidden="true"></div>
     <section class="landing-workflow-showcase" id="workflow-showcase" aria-label="견적 업무 워크플로우 쇼케이스">
       <div class="landing-workflow-container">
         
@@ -832,209 +834,184 @@
         </div>
       </div>
     </section>
+
+    <!-- ======================================================================
+         섹션 6: 비즈니스 스위트 (STEP 08-C — Business Suite Bento Grid)
+         견적서 기반 후속 문서 작성 & 외부 서류 도장 날인
+         ====================================================================== -->
+    <section class="landing-business-suite" id="business-suite">
+      <div class="landing-suite-container">
+
+        <!-- 섹션 메인 헤더 -->
+        <div class="suite-main-header">
+          <span class="suite-main-eyebrow">05 / BUSINESS SUITE</span>
+          <h2 class="suite-main-title">
+            견적서 작성은 시작일 뿐,<br class="suite-pc-br">
+            현장 서류 업무까지 간편하게.
+          </h2>
+          <p class="suite-main-subtitle">
+            작성한 견적서를 활용한 후속 문서 발행부터<br class="suite-pc-br">
+            외부 서류의 도장 날인까지.
+          </p>
+        </div>
+
+        <!-- 2개 핵심 기능 Bento Grid -->
+        <div class="suite-bento-grid">
+
+          <!-- CARD 1: DOCUMENT CONNECTION -->
+          <article class="suite-bento-card suite-card-flow">
+            <div class="suite-card-inner">
+              <!-- 좌측 문안 영역 (PC 38%) -->
+              <div class="suite-card-copy">
+                <span class="suite-card-eyebrow">01 / DOCUMENT CONNECTION</span>
+                <h3 class="suite-card-title">한 번 작성한 견적서,<br class="suite-card-br">다음 서류에도 활용하세요.</h3>
+                <p class="suite-card-desc">기존 견적서 정보를 활용해 필요한 후속 문서를 간편하게 작성하세요.</p>
+              </div>
+
+              <!-- 우측 비주얼 영역 (PC 62%): 스마트폰 목업 + Hub & Spoke 4종 문서 카드 -->
+              <div class="suite-card-visual suite-visual-flow">
+                <div class="suite-flow-stage" data-slot="suite-mockup-flow">
+                  <!-- 스마트폰 디자인 목업 (견적서 화면) -->
+                  <div class="suite-phone-mockup">
+                    <div class="suite-phone-speaker"></div>
+                    <div class="suite-phone-screen">
+                      <div class="suite-phone-app-header">견적서 작성 완료</div>
+                      <div class="suite-phone-doc-preview">
+                        <div class="suite-mini-doc-title">견적서 #2026-11</div>
+                        <div class="suite-mini-doc-client">고객: 성산 인테리어</div>
+                        <div class="suite-mini-line-wrap">
+                          <div class="suite-mini-line suite-line-w80"></div>
+                          <div class="suite-mini-line suite-line-w60"></div>
+                          <div class="suite-mini-line suite-line-w90"></div>
+                        </div>
+                        <div class="suite-mini-total-box">
+                          <span>합계금액</span>
+                          <strong>1,650,000원</strong>
+                        </div>
+                      </div>
+                      <div class="suite-phone-action-btn">
+                        <span>후속 문서 연동</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Hub & Spoke 연결선 (SVG) -->
+                  <svg class="suite-hub-connector" viewBox="0 0 48 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- 중앙 허브 점선 -->
+                    <path d="M 0 90 L 24 90" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <!-- 1. 계약서 라인 -->
+                    <path d="M 24 90 C 36 90, 36 22, 48 22" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <!-- 2. 거래명세서 라인 -->
+                    <path d="M 24 90 C 36 90, 36 68, 48 68" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <!-- 3. 청구서 라인 -->
+                    <path d="M 24 90 C 36 90, 36 112, 48 112" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <!-- 4. 영수증 라인 -->
+                    <path d="M 24 90 C 36 90, 36 158, 48 158" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  </svg>
+
+                  <!-- 4종 후속 문서 카드 목록 (data-slot: suite-badge-docs) -->
+                  <div class="suite-docs-badge-group" data-slot="suite-badge-docs">
+                    <div class="suite-doc-badge-item">
+                      <span class="suite-doc-badge-icon" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                      </span>
+                      <span class="suite-doc-badge-name">계약서</span>
+                    </div>
+
+                    <div class="suite-doc-badge-item">
+                      <span class="suite-doc-badge-icon" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                      </span>
+                      <span class="suite-doc-badge-name">거래명세서</span>
+                    </div>
+
+                    <div class="suite-doc-badge-item">
+                      <span class="suite-doc-badge-icon" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                      </span>
+                      <span class="suite-doc-badge-name">청구서</span>
+                    </div>
+
+                    <div class="suite-doc-badge-item">
+                      <span class="suite-doc-badge-icon" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                      </span>
+                      <span class="suite-doc-badge-name">영수증</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="suite-visual-caption">후속 문서 연결 디자인 프리뷰</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2: EXTERNAL STAMP -->
+          <article class="suite-bento-card suite-card-stamp">
+            <div class="suite-card-inner suite-reverse-inner">
+              <!-- 좌측 비주얼 영역 (PC 55%): 외부 문서 불러오기 목업 + A4 외부 수신 서류 프리뷰 + 도장 날인 -->
+              <div class="suite-card-visual suite-visual-stamp">
+                <div class="suite-stamp-stage" data-slot="suite-mockup-external-stamp">
+                  <!-- 외부 서류 불러오기 스마트폰 목업 (후방 좌측) -->
+                  <div class="suite-ext-phone-mockup">
+                    <div class="suite-phone-speaker"></div>
+                    <div class="suite-phone-screen">
+                      <div class="suite-phone-app-header">외부 서류 불러오기</div>
+                      <div class="suite-ext-file-list">
+                        <div class="suite-ext-file-item suite-file-active">
+                          <span class="suite-file-icon">📄</span>
+                          <span class="suite-file-text">수신_도면_계약.pdf</span>
+                        </div>
+                        <div class="suite-ext-file-item">
+                          <span class="suite-file-icon">🖼️</span>
+                          <span class="suite-file-text">시공현장_확인서.jpg</span>
+                        </div>
+                      </div>
+                      <div class="suite-phone-action-btn suite-btn-secondary">
+                        <span>도장 날인 모드</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- A4 외부 수신 서류 프리뷰 (전방 우측) -->
+                  <div class="suite-ext-a4-document">
+                    <div class="suite-ext-a4-header">
+                      <span class="suite-ext-a4-tag">외부 수신 서류</span>
+                      <div class="suite-ext-a4-title">시공 도면 및 세부 내역서</div>
+                    </div>
+                    <div class="suite-ext-a4-body">
+                      <div class="suite-ext-a4-lines">
+                        <div class="suite-mini-line suite-line-w90"></div>
+                        <div class="suite-mini-line suite-line-w70"></div>
+                        <div class="suite-mini-line suite-line-w85"></div>
+                      </div>
+                      <div class="suite-ext-a4-table">
+                        <div class="suite-table-row"></div>
+                        <div class="suite-table-row"></div>
+                        <div class="suite-table-row"></div>
+                      </div>
+                    </div>
+                    <!-- 붉은색 회사 도장 날인 그래픽 -->
+                    <div class="suite-ext-seal-stamp" aria-label="회사 도장 날인 위치">
+                      <div class="suite-red-seal-circle">도장</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="suite-visual-caption">외부 서류 도장 날인 디자인 프리뷰</div>
+              </div>
+
+              <!-- 우측 문안 영역 (PC 45%) -->
+              <div class="suite-card-copy">
+                <span class="suite-card-eyebrow">02 / EXTERNAL STAMP</span>
+                <h3 class="suite-card-title">받은 서류에도<br class="suite-card-br">회사 도장을 간편하게.</h3>
+                <p class="suite-card-desc">거래처에서 받은 PDF나 사진 서류에도 회사 도장을 날인하세요.</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
   </div>
-
-    <!-- ======================================================================
-         섹션 2: 핵심 킬러 기능 3종 (Killer Features)
-         ====================================================================== -->
-    <section class="killer-section" id="killer-features">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">WHY CHOOSE US</span>
-          <h2 class="section-title">왜 현장 사장님들이 선택할까요?</h2>
-          <p class="section-subtitle">복잡하고 불필요한 기능은 싹 빼고, 현장에서 매일 쓰는 알짜배기 기능만 담았습니다.</p>
-        </div>
-
-        <div class="killer-grid">
-          <!-- 카드 1 -->
-          <article class="killer-card">
-            <div class="killer-card-icon">📱</div>
-            <div class="killer-card-header">
-              <span class="chip pro">PRO</span>
-            </div>
-            <h3 class="killer-card-title">문자 캡처로 자동 입력</h3>
-            <p class="killer-card-desc">
-              고객이 보낸 문자를 캡처하면 연락처와 현장 주소가 자동으로 채워집니다. 현장에서 장갑 벗고 일일이 타이핑할 필요가 없습니다.
-            </p>
-          </article>
-
-          <!-- 카드 2 -->
-          <article class="killer-card">
-            <div class="killer-card-icon">📑</div>
-            <div class="killer-card-header">
-              <span class="chip pro">PRO</span>
-            </div>
-            <h3 class="killer-card-title">외부 서류에도 도장 쾅</h3>
-            <p class="killer-card-desc">
-              거래처나 원청에서 받은 PDF나 사진 서류에 회사 도장을 원하는 위치에 바로 찍어 보낼 수 있습니다. 종이 출력과 스캔이 필요 없습니다.
-            </p>
-          </article>
-
-          <!-- 카드 3 -->
-          <article class="killer-card">
-            <div class="killer-card-icon">🔄</div>
-            <div class="killer-card-header">
-              <span class="chip free">기본 제공</span>
-            </div>
-            <h3 class="killer-card-title">견적서에서 영수증까지 한 번에</h3>
-            <p class="killer-card-desc">
-              한 번 만든 견적서 데이터를 그대로 이어받아 계약서·거래명세서·청구서·영수증까지 연속으로 발행합니다. 중복 작성 스트레스가 사라집니다.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         섹션 3: 실제 사용 흐름 7단계 (7-Step Flow)
-         ====================================================================== -->
-    <section class="flow-section" id="how-to-use">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">STEP BY STEP</span>
-          <h2 class="section-title">처음 써도 10초면 익숙해지는 7단계 흐름</h2>
-          <p class="section-subtitle">화면에 보이는 직관적인 버튼만 누르면 견적서부터 발송까지 일사천리로 끝납니다.</p>
-        </div>
-
-        <div class="slider-container">
-          <div class="slider-controls">
-            <button type="button" class="slider-btn prev" aria-label="이전 단계 보기">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            </button>
-            <button type="button" class="slider-btn next" aria-label="다음 단계 보기">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </button>
-          </div>
-
-          <div class="step-slider-track">
-            <!-- Step 1 -->
-            <article class="step-card">
-              <div class="step-card-img">
-                <img src="assets/guide-step-1.png" alt="Step 01 사업자등록증 촬영 및 도장 등록" loading="lazy">
-              </div>
-              <div class="step-card-body">
-                <div class="step-card-top">
-                  <span class="step-number">STEP 01</span>
-                  <span class="chip free">FREE</span>
-                </div>
-                <h3 class="step-card-title">사업자 등록</h3>
-                <p class="step-card-desc">사업자등록증과 통장사본을 촬영해 기본 정보를 채우고, 회사 도장도 사진으로 간편 등록합니다.</p>
-              </div>
-            </article>
-
-            <!-- Step 2 -->
-            <article class="step-card">
-              <div class="step-card-img">
-                <img src="assets/guide-step-2.png" alt="Step 02 문자 캡처로 고객 정보 불러오기" loading="lazy">
-              </div>
-              <div class="step-card-body">
-                <div class="step-card-top">
-                  <span class="step-number">STEP 02</span>
-                  <span class="chip pro">PRO</span>
-                </div>
-                <h3 class="step-card-title">문자 캡처로 견적서</h3>
-                <p class="step-card-desc">고객 문자를 캡처해 불러오면 연락처와 현장 주소가 견적서 서식에 즉시 자동으로 입력됩니다.</p>
-              </div>
-            </article>
-
-            <!-- Step 3 -->
-            <article class="step-card">
-              <div class="step-card-img">
-                <img src="assets/guide-step-3.png" alt="Step 03 견적서 품목 작성 및 자동 계산" loading="lazy">
-              </div>
-              <div class="step-card-body">
-                <div class="step-card-top">
-                  <span class="step-number">STEP 03</span>
-                  <span class="chip free">FREE</span>
-                </div>
-                <h3 class="step-card-title">견적서 만들기</h3>
-                <p class="step-card-desc">품목과 수량, 단가만 입력하면 복잡한 부가세와 합계 금액이 실시간으로 자동 계산됩니다.</p>
-              </div>
-            </article>
-
-            <!-- Step 4 -->
-            <article class="step-card">
-              <div class="step-card-img">
-                <img src="assets/guide-step-4.png" alt="Step 04 도장 날인 PDF 문서 발행" loading="lazy">
-              </div>
-              <div class="step-card-body">
-                <div class="step-card-top">
-                  <span class="step-number">STEP 04</span>
-                  <span class="chip free">FREE · PDF 저장</span>
-                </div>
-                <h3 class="step-card-title">발행하기</h3>
-                <p class="step-card-desc">회사 도장이 선명하게 찍힌 견적서를 미리 확인하고 깨끗한 PDF 파일로 내 폰에 즉시 저장하세요.</p>
-              </div>
-            </article>
-
-            <!-- Step 5 -->
-            <article class="step-card">
-              <div class="step-card-img">
-                <img src="assets/guide-step-5.png" alt="Step 05 계약서 거래명세서 청구서 영수증 연동" loading="lazy">
-              </div>
-              <div class="step-card-body">
-                <div class="step-card-top">
-                  <span class="step-number">STEP 05</span>
-                  <span class="chip link">문서 연결</span>
-                </div>
-                <h3 class="step-card-title">다음 서류 만들기</h3>
-                <p class="step-card-desc">작성한 견적서 정보를 이어받아 계약서, 거래명세서, 청구서, 영수증을 다시 쓸 필요 없이 바로 만듭니다.</p>
-              </div>
-            </article>
-
-            <!-- Step 6 -->
-            <article class="step-card">
-              <div class="step-card-img">
-                <img src="assets/guide-step-6.png" alt="Step 06 외부 서류 및 사진에 도장 찍기" loading="lazy">
-              </div>
-              <div class="step-card-body">
-                <div class="step-card-top">
-                  <span class="step-number">STEP 06</span>
-                  <span class="chip pro">PRO</span>
-                </div>
-                <h3 class="step-card-title">도장 찍어 보내기</h3>
-                <p class="step-card-desc">외부에서 전송받은 PDF 문서나 시공 사진에 내 회사 도장을 원하는 위치에 찍어 회신합니다.</p>
-              </div>
-            </article>
-
-            <!-- Step 7 -->
-            <article class="step-card">
-              <div class="step-card-img">
-                <img src="assets/guide-step-7.png" alt="Step 07 이메일 문자 현장 즉시 전송" loading="lazy">
-              </div>
-              <div class="step-card-body">
-                <div class="step-card-top">
-                  <span class="step-number">STEP 07</span>
-                  <span class="chip pro">PRO</span>
-                </div>
-                <h3 class="step-card-title">이메일·문자 바로 전송</h3>
-                <p class="step-card-desc">문서를 첨부하고 정중한 인사말과 서류 이미지를 고객에게 문자와 메일로 현장에서 바로 발송합니다.</p>
-              </div>
-            </article>
-          </div>
-
-          <div class="slider-dots">
-            <span class="slider-dot active" data-index="0"></span>
-            <span class="slider-dot" data-index="1"></span>
-            <span class="slider-dot" data-index="2"></span>
-            <span class="slider-dot" data-index="3"></span>
-            <span class="slider-dot" data-index="4"></span>
-            <span class="slider-dot" data-index="5"></span>
-            <span class="slider-dot" data-index="6"></span>
-          </div>
-        </div>
-
-        <!-- 필수 고지 및 안내 주석 -->
-        <div class="compliance-box">
-          <p style="margin:0 0 6px;">
-            <strong>안내 고지:</strong> 현재 AI 자동 분석 기능은 제공하지 않습니다. 일부 사진·문자 인식 기능과 문서 전송 기능은 FREE/PRO 이용 범위가 다릅니다.
-          </p>
-          <p style="margin:0; font-size:12.5px; opacity:0.85;">
-            * 기능 구성은 제공된 ‘AI 견적 비서 사용 방법’ 자료 기준입니다. 화면 속 이름, 전화번호 및 주소는 예시입니다. 사진 인식 기능은 AI 챗봇·자동 분석 기능과 별개의 문자인식 기능입니다.
-          </p>
-        </div>
-      </div>
-    </section>
 
     <!-- ======================================================================
          섹션 4: 숫자로 보는 가치 & 요금 안내 (Pricing & Value)
@@ -1079,6 +1056,16 @@
 
         <div class="pricing-reassurance">
           ✓ 무료 체험 기간 내 언제든 간편하게 해지할 수 있습니다. 위약금이나 복잡한 절차가 없습니다.
+        </div>
+
+        <!-- 필수 고지 및 안내 주석 (기존 how-to-use에서 이전 보존) -->
+        <div class="compliance-box" style="margin-top: 28px;">
+          <p style="margin:0 0 6px;">
+            <strong>안내 고지:</strong> 현재 AI 자동 분석 기능은 제공하지 않습니다. 일부 사진·문자 인식 기능과 문서 전송 기능은 FREE/PRO 이용 범위가 다릅니다.
+          </p>
+          <p style="margin:0; font-size:12.5px; opacity:0.85;">
+            * 기능 구성은 제공된 ‘AI 견적 비서 사용 방법’ 자료 기준입니다. 화면 속 이름, 전화번호 및 주소는 예시입니다. 사진 인식 기능은 AI 챗봇·자동 분석 기능과 별개의 문자인식 기능입니다.
+          </p>
         </div>
       </div>
     </section>

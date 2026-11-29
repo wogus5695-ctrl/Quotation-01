@@ -4167,5 +4167,814 @@
   }
 }
 
+/* ==========================================================================
+   섹션 6: 비즈니스 스위트 (STEP 08-C — Business Suite Bento Grid)
+   ========================================================================== */
 
+.main-landing .landing-business-suite {
+  background-color: #292929;
+  color: #FFFFFF;
+  padding: 60px 0 70px 0;
+  width: 100%;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.main-landing .landing-suite-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* 섹션 메인 헤더 */
+.main-landing .suite-main-header {
+  margin-bottom: 40px;
+}
+
+.main-landing .suite-main-eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #A3A3A3;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+
+.main-landing .suite-main-title {
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: 800;
+  line-height: 1.32;
+  color: #FFFFFF;
+  margin: 0 0 16px 0;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+.main-landing .suite-main-subtitle {
+  font-size: 16.5px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #C5C5C5;
+  margin: 0;
+  word-break: keep-all;
+}
+
+.main-landing .suite-pc-br {
+  display: block;
+}
+
+/* 2개 카드 Bento Grid 컨테이너 */
+.main-landing .suite-bento-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 공통 Bento 카드 */
+.main-landing .suite-bento-card {
+  background-color: #222222;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.main-landing .suite-card-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 44px 48px;
+  gap: 40px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* 카드 텍스트 문안 */
+.main-landing .suite-card-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-landing .suite-card-flow .suite-card-copy {
+  flex: 0 0 38%;
+  max-width: 420px;
+}
+
+.main-landing .suite-card-stamp .suite-card-copy {
+  flex: 0 0 42%;
+  max-width: 450px;
+}
+
+.main-landing .suite-card-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #A3A3A3;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.main-landing .suite-card-title {
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 800;
+  line-height: 1.35;
+  color: #FFFFFF;
+  margin: 0 0 14px 0;
+  letter-spacing: -0.015em;
+  word-break: keep-all;
+}
+
+.main-landing .suite-card-desc {
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.62;
+  color: #C5C5C5;
+  margin: 0;
+  word-break: keep-all;
+}
+
+/* 카드 비주얼 영역 공통 */
+.main-landing .suite-card-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.main-landing .suite-card-flow .suite-card-visual {
+  flex: 0 0 58%;
+  width: 100%;
+}
+
+.main-landing .suite-card-stamp .suite-card-visual {
+  flex: 0 0 54%;
+  width: 100%;
+}
+
+.main-landing .suite-visual-caption {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.04em;
+  margin-top: 14px;
+  text-align: center;
+}
+
+/* --- CARD 1: DOCUMENT CONNECTION 비주얼 상세 --- */
+.main-landing .suite-flow-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  position: relative;
+  padding: 10px 0;
+}
+
+/* 스마트폰 목업 */
+.main-landing .suite-phone-mockup {
+  width: 175px;
+  flex-shrink: 0;
+  background: #181818;
+  border-radius: 28px;
+  padding: 7px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-sizing: border-box;
+}
+
+.main-landing .suite-phone-speaker {
+  width: 36px;
+  height: 4px;
+  background: #333333;
+  border-radius: 2px;
+  margin: 3px auto 7px auto;
+}
+
+.main-landing .suite-phone-screen {
+  background: #F8FAFC;
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-height: 250px;
+}
+
+.main-landing .suite-phone-app-header {
+  background: #1E293B;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  padding: 7px 4px;
+  letter-spacing: 0.02em;
+}
+
+.main-landing .suite-phone-doc-preview {
+  padding: 12px 10px 10px 10px;
+  flex: 1;
+}
+
+.main-landing .suite-mini-doc-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 2px;
+}
+
+.main-landing .suite-mini-doc-client {
+  font-size: 9.5px;
+  color: #64748B;
+  margin-bottom: 8px;
+}
+
+.main-landing .suite-mini-line-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.main-landing .suite-mini-line {
+  height: 4px;
+  background: #E2E8F0;
+  border-radius: 2px;
+}
+.main-landing .suite-line-w90 { width: 90%; }
+.main-landing .suite-line-w85 { width: 85%; }
+.main-landing .suite-line-w80 { width: 80%; }
+.main-landing .suite-line-w70 { width: 70%; }
+.main-landing .suite-line-w60 { width: 60%; }
+
+.main-landing .suite-mini-total-box {
+  background: #F0F7FF;
+  border: 1px solid #BAE6FD;
+  border-radius: 5px;
+  padding: 6px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.main-landing .suite-mini-total-box span {
+  font-size: 9px;
+  font-weight: 700;
+  color: #0284C7;
+}
+
+.main-landing .suite-mini-total-box strong {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #0284C7;
+}
+
+.main-landing .suite-phone-action-btn {
+  background: #1769DC;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  padding: 6px 0;
+  border-radius: 6px;
+  margin: 6px 8px 8px 8px;
+  letter-spacing: 0.02em;
+}
+
+/* Hub Connector SVG */
+.main-landing .suite-hub-connector {
+  width: 44px;
+  height: 180px;
+  flex-shrink: 0;
+}
+
+/* 4종 문서 배지 그룹 */
+.main-landing .suite-docs-badge-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 170px;
+  flex-shrink: 0;
+}
+
+.main-landing .suite-doc-badge-item {
+  background: #2D3748;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.main-landing .suite-doc-badge-icon {
+  width: 26px;
+  height: 26px;
+  background: rgba(2, 132, 199, 0.2);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #38BDF8;
+  flex-shrink: 0;
+}
+
+.main-landing .suite-doc-badge-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* --- CARD 2: EXTERNAL STAMP 비주얼 상세 --- */
+.main-landing .suite-stamp-stage {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 310px;
+  margin: 0 auto;
+}
+
+/* 외부 서류 불러오기 스마트폰 (후방 좌측) */
+.main-landing .suite-ext-phone-mockup {
+  position: absolute;
+  left: 10px;
+  bottom: 20px;
+  width: 165px;
+  background: #181818;
+  border-radius: 26px;
+  padding: 6px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+.main-landing .suite-ext-file-list {
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 160px;
+}
+
+.main-landing .suite-ext-file-item {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  padding: 8px 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.main-landing .suite-ext-file-item.suite-file-active {
+  border-color: #38BDF8;
+  background: #F0F9FF;
+}
+
+.main-landing .suite-file-icon {
+  font-size: 12px;
+}
+
+.main-landing .suite-file-text {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #1E293B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.main-landing .suite-btn-secondary {
+  background: #0284C7;
+}
+
+/* A4 외부 수신 서류 프리뷰 (전방 우측, 비율 210:297) */
+.main-landing .suite-ext-a4-document {
+  position: absolute;
+  left: 140px;
+  bottom: 25px;
+  width: 210px;
+  height: 275px;
+  background: #FFFFFF;
+  border-radius: 10px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+  padding: 16px 14px 14px 14px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-landing .suite-ext-a4-header {
+  border-bottom: 1px solid #E2E8F0;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.main-landing .suite-ext-a4-tag {
+  display: inline-block;
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #0284C7;
+  background: #E0F2FE;
+  padding: 2px 5px;
+  border-radius: 3px;
+  margin-bottom: 4px;
+}
+
+.main-landing .suite-ext-a4-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.01em;
+}
+
+.main-landing .suite-ext-a4-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.main-landing .suite-ext-a4-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.main-landing .suite-ext-a4-table {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 4px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.main-landing .suite-table-row {
+  height: 5px;
+  background: #CBD5E1;
+  border-radius: 2px;
+}
+
+/* 붉은색 회사 도장 날인 */
+.main-landing .suite-ext-seal-stamp {
+  position: absolute;
+  right: 14px;
+  bottom: 18px;
+  z-index: 3;
+}
+
+.main-landing .suite-red-seal-circle {
+  width: 38px;
+  height: 38px;
+  border: 2px solid #EF4444;
+  border-radius: 50%;
+  color: #EF4444;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-10deg);
+  opacity: 0.9;
+  letter-spacing: 0.05em;
+  background: rgba(254, 242, 242, 0.5);
+}
+
+/* ==========================================================================
+   반응형 브레이크포인트 미디어 쿼리
+   ========================================================================== */
+
+/* 태블릿 (1024px 이하) */
+@media (max-width: 1024px) {
+  .main-landing .suite-card-inner {
+    padding: 36px 32px;
+    gap: 30px;
+  }
+
+  .main-landing .suite-card-flow .suite-card-copy {
+    flex: 0 0 42%;
+  }
+  .main-landing .suite-card-flow .suite-card-visual {
+    flex: 0 0 58%;
+  }
+
+  .main-landing .suite-card-stamp .suite-card-visual {
+    flex: 0 0 52%;
+  }
+  .main-landing .suite-card-stamp .suite-card-copy {
+    flex: 0 0 48%;
+  }
+
+  .main-landing .suite-phone-mockup {
+    width: 150px;
+  }
+  .main-landing .suite-docs-badge-group {
+    width: 150px;
+  }
+  .main-landing .suite-stamp-stage {
+    max-width: 380px;
+    height: 290px;
+  }
+  .main-landing .suite-ext-phone-mockup {
+    width: 145px;
+  }
+  .main-landing .suite-ext-a4-document {
+    left: 120px;
+    width: 190px;
+    height: 250px;
+  }
+}
+
+/* 모바일 전환 브레이크포인트 (768px 이하) */
+@media (max-width: 768px) {
+  .main-landing .landing-business-suite {
+    padding: 40px 0 50px 0;
+  }
+
+  .main-landing .landing-suite-container {
+    padding: 0 20px;
+  }
+
+  .main-landing .suite-main-header {
+    margin-bottom: 28px;
+  }
+
+  .main-landing .suite-main-eyebrow {
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .main-landing .suite-main-title {
+    font-size: 26px;
+    line-height: 1.34;
+    margin-bottom: 12px;
+  }
+
+  .main-landing .suite-main-subtitle {
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  .main-landing .suite-pc-br {
+    display: none;
+  }
+
+  .main-landing .suite-bento-grid {
+    gap: 22px;
+  }
+
+  .main-landing .suite-bento-card {
+    border-radius: 20px;
+  }
+
+  .main-landing .suite-card-inner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 28px 20px;
+    gap: 24px;
+  }
+
+  /* 모바일에서 CARD 2 순서 정렬: 문안 상단 -> 비주얼 하단 */
+  .main-landing .suite-reverse-inner .suite-card-copy {
+    order: 1;
+  }
+  .main-landing .suite-reverse-inner .suite-card-visual {
+    order: 2;
+  }
+
+  .main-landing .suite-card-flow .suite-card-copy,
+  .main-landing .suite-card-stamp .suite-card-copy {
+    flex: none;
+    max-width: 100%;
+  }
+
+  .main-landing .suite-card-flow .suite-card-visual,
+  .main-landing .suite-card-stamp .suite-card-visual {
+    flex: none;
+    width: 100%;
+  }
+
+  .main-landing .suite-card-title {
+    font-size: 20px;
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+
+  .main-landing .suite-card-desc {
+    font-size: 14px;
+    line-height: 1.58;
+  }
+
+  /* CARD 1 모바일 비주얼 최적화 */
+  .main-landing .suite-flow-stage {
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .main-landing .suite-phone-mockup {
+    width: 130px;
+    border-radius: 22px;
+    padding: 5px;
+  }
+  .main-landing .suite-phone-screen {
+    min-height: 205px;
+    border-radius: 18px;
+  }
+  .main-landing .suite-phone-app-header {
+    font-size: 9.5px;
+    padding: 5px 3px;
+  }
+  .main-landing .suite-phone-doc-preview {
+    padding: 8px 6px;
+  }
+  .main-landing .suite-mini-doc-title {
+    font-size: 9.5px;
+  }
+  .main-landing .suite-mini-doc-client {
+    font-size: 8.5px;
+    margin-bottom: 6px;
+  }
+  .main-landing .suite-mini-total-box {
+    padding: 4px 6px;
+  }
+  .main-landing .suite-mini-total-box span {
+    font-size: 8px;
+  }
+  .main-landing .suite-mini-total-box strong {
+    font-size: 9px;
+  }
+  .main-landing .suite-phone-action-btn {
+    font-size: 9.5px;
+    padding: 5px 0;
+    margin: 4px 6px 6px 6px;
+  }
+
+  .main-landing .suite-hub-connector {
+    width: 24px;
+    height: 150px;
+  }
+
+  .main-landing .suite-docs-badge-group {
+    width: 130px;
+    gap: 8px;
+  }
+
+  .main-landing .suite-doc-badge-item {
+    padding: 7px 10px;
+    gap: 7px;
+    border-radius: 8px;
+  }
+  .main-landing .suite-doc-badge-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+  }
+  .main-landing .suite-doc-badge-icon svg {
+    width: 12px;
+    height: 12px;
+  }
+  .main-landing .suite-doc-badge-name {
+    font-size: 12px;
+  }
+
+  /* CARD 2 모바일 비주얼 최적화 */
+  .main-landing .suite-stamp-stage {
+    max-width: 320px;
+    height: 250px;
+  }
+  .main-landing .suite-ext-phone-mockup {
+    left: 4px;
+    bottom: 15px;
+    width: 125px;
+    border-radius: 20px;
+  }
+  .main-landing .suite-ext-file-list {
+    min-height: 120px;
+    padding: 8px 5px;
+    gap: 6px;
+  }
+  .main-landing .suite-ext-file-item {
+    padding: 5px 4px;
+  }
+  .main-landing .suite-file-text {
+    font-size: 8.5px;
+  }
+  .main-landing .suite-ext-a4-document {
+    left: 95px;
+    bottom: 20px;
+    width: 165px;
+    height: 215px;
+    padding: 12px 10px;
+  }
+  .main-landing .suite-ext-a4-title {
+    font-size: 9.5px;
+  }
+  .main-landing .suite-ext-seal-stamp {
+    right: 10px;
+    bottom: 12px;
+  }
+  .main-landing .suite-red-seal-circle {
+    width: 32px;
+    height: 32px;
+    font-size: 10px;
+  }
+}
+
+/* 소형 모바일 최적화 (360px 및 320px 환경) */
+@media (max-width: 360px) {
+  .main-landing .landing-suite-container {
+    padding: 0 14px;
+  }
+
+  .main-landing .suite-card-inner {
+    padding: 22px 14px;
+    gap: 20px;
+  }
+
+  .main-landing .suite-main-title {
+    font-size: 23px;
+  }
+
+  .main-landing .suite-card-title {
+    font-size: 18.5px;
+  }
+
+  .main-landing .suite-phone-mockup {
+    width: 108px;
+  }
+  .main-landing .suite-hub-connector {
+    width: 16px;
+  }
+  .main-landing .suite-docs-badge-group {
+    width: 114px;
+    gap: 6px;
+  }
+  .main-landing .suite-doc-badge-item {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .main-landing .suite-doc-badge-name {
+    font-size: 11px;
+  }
+
+  .main-landing .suite-stamp-stage {
+    max-width: 275px;
+    height: 225px;
+  }
+  .main-landing .suite-ext-phone-mockup {
+    width: 110px;
+    left: 0;
+  }
+  .main-landing .suite-ext-a4-document {
+    left: 80px;
+    width: 145px;
+    height: 195px;
+    padding: 10px 8px;
+  }
+  .main-landing .suite-red-seal-circle {
+    width: 28px;
+    height: 28px;
+    font-size: 9px;
+  }
+}
+
+/* ==========================================================================
+   레거시 해시 URL 호환용 무공간 앵커 및 고정 헤더 스크롤 마진 보정
+   ========================================================================== */
+
+.legacy-anchor-compat {
+  display: block;
+  position: relative;
+  top: -80px;
+  visibility: hidden;
+  pointer-events: none;
+  height: 0;
+  width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+#business-setup,
+#workflow-showcase,
+#pricing,
+#business-suite {
+  scroll-margin-top: 80px;
+}
 
