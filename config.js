@@ -19,9 +19,9 @@ window.SITE_CONFIG = {
   "privacyEffectiveDate": "2026년 11월 11일",
   "privacyController": "모두종합환경 (대표 고봉기)",
 
-  /* 신규 앱 스토어 다운로드 링크 (임시 링크) */
-  "playStoreUrl": "#download-android",
-  "appStoreUrl": "#download-ios",
+  /* 공식 앱 스토어 다운로드 링크 */
+  "playStoreUrl": "https://play.google.com/store/apps/details?id=com.acem11ko.quote_app",
+  "appStoreUrl": "https://apps.apple.com/kr/app/id6829649704",
 
   /* 요금제 안내 */
   "pricingPro": "월 9,900원",

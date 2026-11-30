@@ -43,10 +43,14 @@
 
     // App Store & Google Play links
     document.querySelectorAll('[data-store-link="android"]').forEach(el => {
-      el.href = s.playStoreUrl || '#download-android';
+      el.href = s.playStoreUrl || 'https://play.google.com/store/apps/details?id=com.acem11ko.quote_app';
+      el.target = '_blank';
+      el.rel = 'noopener';
     });
     document.querySelectorAll('[data-store-link="ios"]').forEach(el => {
-      el.href = s.appStoreUrl || '#download-ios';
+      el.href = s.appStoreUrl || 'https://apps.apple.com/kr/app/id6829649704';
+      el.target = '_blank';
+      el.rel = 'noopener';
     });
   }
 
@@ -135,18 +139,58 @@
     });
   }
 
-  // Mobile Sticky CTA smooth scroll / action
-  function initStickyCTA() {
-    const stickyBtn = document.querySelector('.mobile-sticky-btn');
-    if (stickyBtn) {
-      stickyBtn.addEventListener('click', (e) => {
-        const target = document.querySelector('#pricing') || document.querySelector('#hero-cta');
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth' });
-        }
-      });
+  // OS 식별 기반 스토어 URL 반환 (Android, iOS/iPadOS)
+  function getDeviceStoreUrl() {
+    const ua = navigator.userAgent || '';
+    const platform = navigator.platform || '';
+    const maxTouchPoints = navigator.maxTouchPoints || 0;
+
+    // 1. Android 기기 식별
+    if (/android/i.test(ua)) {
+      return s.playStoreUrl || 'https://play.google.com/store/apps/details?id=com.acem11ko.quote_app';
     }
+
+    // 2. iOS 기기 식별 (iPhone, iPad, iPod 및 iPadOS 데스크톱 UA 지원)
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (platform === 'MacIntel' && maxTouchPoints > 1);
+    if (isIOS) {
+      return s.appStoreUrl || 'https://apps.apple.com/kr/app/id6829649704';
+    }
+
+    // 3. PC 및 기타 OS (스토어 선택 영역 이동)
+    return null;
+  }
+
+  // 공통 다운로드 CTA 클릭 핸들러 (스마트 기기 분기)
+  function handleCommonCtaClick(e) {
+    const targetUrl = getDeviceStoreUrl();
+    if (targetUrl) {
+      // 모바일 기기(Android / iOS): 해당 공식 스토어로 직접 이동
+      e.preventDefault();
+      window.location.href = targetUrl;
+    } else {
+      // PC 및 식별 불가 환경: 스토어 선택 영역(#pricing-store-links)으로 부드럽게 스크롤
+      const storeArea = document.getElementById('pricing-store-links');
+      if (storeArea) {
+        e.preventDefault();
+        storeArea.scrollIntoView({ behavior: 'smooth' });
+        if (window.history && window.history.pushState) {
+          window.history.pushState(null, '', '#pricing-store-links');
+        }
+      }
+    }
+  }
+
+  // 공통 다운로드 CTA 이벤트 바인딩
+  function initCommonCTAs() {
+    const commonCtas = document.querySelectorAll(
+      '[data-common-cta], .mobile-sticky-btn, .landing-pricing-main-cta, .landing-final-primary-btn, .landing-header-cta-btn'
+    );
+    commonCtas.forEach(btn => {
+      // 중복 바인딩 방지
+      if (btn.__ctaBound) return;
+      btn.__ctaBound = true;
+      btn.addEventListener('click', handleCommonCtaClick);
+    });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -155,7 +199,7 @@
     renderReviews();
     initSlider();
     readiness();
-    initStickyCTA();
+    initCommonCTAs();
   });
 
   // Run immediately in case DOM is already ready
@@ -164,5 +208,5 @@
   renderReviews();
   initSlider();
   readiness();
-  initStickyCTA();
+  initCommonCTAs();
 })();
