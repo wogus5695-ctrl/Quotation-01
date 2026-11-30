@@ -184,23 +184,40 @@
           <div class="landing-business-visual">
             <div class="business-mockup-stage">
               
-              <!-- 점선 커넥터 & 라벨 (좌측 상단: 사업자 정보 관리) -->
-              <div class="business-connector" aria-hidden="true">
-                <span class="business-connector-label">사업자 정보 관리</span>
-                <div class="business-connector-line"></div>
-              </div>
-
-              <!-- Floating Card 1: 사업자 정보 확대 (슬롯 02: business-info-detail) -->
-              <div class="business-card-info" data-slot="business-info-detail" aria-label="사업자 정보 확대 화면">
-                <div class="business-card-head">
-                  <span class="business-card-num-badge">02</span>
-                  <strong class="business-card-title">사업자 정보 확대</strong>
+              <!-- Group 01: 사업자 정보 간편등록 그룹 (라벨 + 점선 + 카드 일체화) -->
+              <div class="business-group-info">
+                <div class="business-connector business-connector-top" aria-hidden="true">
+                  <span class="business-connector-label">사업자 정보 간편등록</span>
+                  <div class="business-connector-line"></div>
                 </div>
-                <p class="business-card-sub">실제 화면의 일부 영역</p>
-                <div class="business-card-lines" aria-hidden="true">
-                  <div class="business-card-line bar-w90"></div>
-                  <div class="business-card-line bar-w70"></div>
-                  <div class="business-card-line bar-w80"></div>
+                <!-- Floating Card 1: 가상 사업자 정보 (슬롯 02: business-info-detail) -->
+                <div class="business-card-info" data-slot="business-info-detail" aria-label="사업자 정보 간편등록 예시 카드">
+                  <div class="business-card-header">
+                    <strong class="business-card-header-title">사업자 정보</strong>
+                    <span class="business-card-tag">예시</span>
+                  </div>
+                  <div class="business-info-rows">
+                    <div class="business-info-row">
+                      <span class="business-info-label">상호명</span>
+                      <span class="business-info-val">샘플나라</span>
+                    </div>
+                    <div class="business-info-row">
+                      <span class="business-info-label">대표자</span>
+                      <span class="business-info-val">홍길동</span>
+                    </div>
+                    <div class="business-info-row">
+                      <span class="business-info-label">사업자번호</span>
+                      <span class="business-info-val">000-00-00000</span>
+                    </div>
+                    <div class="business-info-row">
+                      <span class="business-info-label">업태</span>
+                      <span class="business-info-val">서비스업</span>
+                    </div>
+                    <div class="business-info-row">
+                      <span class="business-info-label">종목</span>
+                      <span class="business-info-val">인테리어 시공</span>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -208,66 +225,28 @@
               <div class="business-phone-device" role="img" aria-label="AI견적 비서 앱 사업자 정보 등록 화면 목업">
                 <div class="business-phone-speaker" aria-hidden="true"></div>
                 
-                <!-- 화면 내부 UI (독립 교체 슬롯: assets/business-app-main.png 지원) -->
+                <!-- 화면 내부 UI (실제 앱 사업자 등록 화면: assets/business-app-main.jpg) -->
                 <div class="business-phone-screen" data-slot="business-app-main">
-                  <div class="business-screen-ui" data-preview-mode="true">
-                    <div class="business-screen-header">
-                      <span class="business-screen-header-title">사업자 정보</span>
-                    </div>
-                    <div class="business-screen-body">
-                      <div class="business-screen-badge-row">
-                        <span class="business-slot-num-badge">01</span>
-                        <span class="business-slot-num-text">사업자 정보 등록</span>
-                      </div>
-                      <p class="business-slot-desc">실제 앱 화면 삽입 영역</p>
+                  <img src="assets/business-app-main.jpg" alt="AI견적 비서 앱 사업자 등록 화면" class="business-phone-screen-img slot-image" width="468" height="1024" loading="eager" decoding="async">
+                </div>
+              </div>
 
-                      <!-- 입력 폼 플레이스홀더 카드 (오류 교정: bar-wrap 적용으로 우측 경계 준수) -->
-                      <div class="business-screen-card">
-                        <div class="business-field-row">
-                          <span class="business-field-label">등록번호</span>
-                          <div class="business-field-bar-wrap"><div class="business-field-bar bar-w85"></div></div>
-                        </div>
-                        <div class="business-field-row">
-                          <span class="business-field-label">상호명</span>
-                          <div class="business-field-bar-wrap"><div class="business-field-bar bar-w70"></div></div>
-                        </div>
-                        <div class="business-field-row">
-                          <span class="business-field-label">대표자</span>
-                          <div class="business-field-bar-wrap"><div class="business-field-bar bar-w50"></div></div>
-                        </div>
-                        <div class="business-field-row">
-                          <span class="business-field-label">사업장</span>
-                          <div class="business-field-bar-wrap"><div class="business-field-bar bar-w85"></div></div>
-                        </div>
-                        <div class="business-field-row">
-                          <span class="business-field-label">업태/종목</span>
-                          <div class="business-field-bar-wrap"><div class="business-field-bar bar-w70"></div></div>
-                        </div>
-                      </div>
-
-                      <!-- 도장 등록 영역 플레이스홀더 -->
-                      <div class="business-stamp-area-preview">
-                        <span class="business-stamp-area-label">회사 도장 등록</span>
-                        <div class="business-mini-stamp-box" aria-hidden="true">인</div>
-                      </div>
-                    </div>
+              <!-- Group 02: 도장이미지 삽입 그룹 (라벨 + 점선 + 카드 일체화) -->
+              <div class="business-group-stamp">
+                <div class="business-connector business-connector-stamp" aria-hidden="true">
+                  <span class="business-connector-label">도장이미지 삽입</span>
+                  <div class="business-connector-line"></div>
+                </div>
+                <!-- Floating Card 2: 도장 등록 이미지 (슬롯 03: business-stamp-detail) -->
+                <div class="business-card-stamp" data-slot="business-stamp-detail" aria-label="회사 도장 등록 이미지">
+                  <div class="business-stamp-img-wrap">
+                    <img src="assets/business-stamp-detail.png" alt="AI견적 비서 - 회사 도장 등록 예시" class="business-stamp-img slot-image" width="200" height="200" loading="eager" decoding="async">
                   </div>
                 </div>
               </div>
 
-              <!-- Floating Card 2: 도장 등록 이미지 (슬롯 03: business-stamp-detail) -->
-              <div class="business-card-stamp" data-slot="business-stamp-detail" aria-label="회사 도장 등록 이미지">
-                <div class="business-card-head">
-                  <span class="business-card-num-badge">03</span>
-                  <strong class="business-stamp-card-title">도장 이미지</strong>
-                </div>
-                <div class="business-stamp-circle" aria-hidden="true">도장</div>
-                <span class="business-stamp-label">회사 도장 등록</span>
-                <span class="business-stamp-tag">디자인 프리뷰</span>
-              </div>
-
               <!-- 하단 라벨 및 캡션 -->
-              <div class="business-visual-caption">사업자 정보 및 도장 등록 (디자인 프리뷰)</div>
+              <div class="business-visual-caption">사업자 정보 및 도장 등록 화면 (예시)</div>
 
             </div>
           </div>
@@ -277,7 +256,7 @@
             <div class="business-copy-top">
               <span class="business-eyebrow">01 / BUSINESS SETUP</span>
               <h2 class="business-title">
-                사업자 정보,<br>
+                <span class="business-title-highlight">사업자 정보,</span><br>
                 처음 한 번만<br>
                 등록하세요.
               </h2>
