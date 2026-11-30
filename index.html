@@ -421,7 +421,7 @@
         <div class="workflow-header">
           <span class="workflow-eyebrow">03 / WORKFLOW SHOWCASE</span>
           <h2 class="workflow-title">
-            복잡했던 견적 업무,<br>
+            <span class="workflow-title-highlight">복잡했던 견적 업무,</span><br>
             이제 한 번에.
           </h2>
           <p class="workflow-desc">
@@ -449,17 +449,13 @@
               <div class="workflow-phone-device" role="img" aria-label="1단계 고객 정보 입력 화면 목업">
                 <div class="workflow-phone-speaker" aria-hidden="true"></div>
                 <div class="workflow-phone-screen" data-slot="workflow-customer">
-                  <div class="workflow-screen-ui" data-preview-mode="true">
-                    <span class="workflow-slot-badge">01</span>
-                    <strong class="workflow-slot-title">실제 앱 화면</strong>
-                    <span class="workflow-slot-sub">이미지 삽입 영역</span>
-                  </div>
+                  <img src="assets/workflow-step-01-customer.jpg" alt="1단계 고객 정보 입력 실제 앱 화면" class="workflow-screen-img" width="464" height="1024" decoding="async">
                 </div>
               </div>
               <div class="workflow-step-footer">
                 <div class="workflow-step-badge" aria-hidden="true">01</div>
                 <h3 class="workflow-step-title">고객 정보 입력</h3>
-                <p class="workflow-step-desc">고객명과 연락처 등<br>필요한 정보를 입력</p>
+                <p class="workflow-step-desc">고객명, 연락처, 이메일,<br>현장주소를 입력</p>
               </div>
             </article>
 
@@ -468,36 +464,28 @@
               <div class="workflow-phone-device" role="img" aria-label="2단계 품목 및 금액 입력 화면 목업">
                 <div class="workflow-phone-speaker" aria-hidden="true"></div>
                 <div class="workflow-phone-screen" data-slot="workflow-items">
-                  <div class="workflow-screen-ui" data-preview-mode="true">
-                    <span class="workflow-slot-badge">02</span>
-                    <strong class="workflow-slot-title">실제 앱 화면</strong>
-                    <span class="workflow-slot-sub">이미지 삽입 영역</span>
-                  </div>
+                  <img src="assets/workflow-step-02-items.jpg" alt="2단계 품목 및 금액 입력 실제 앱 화면" class="workflow-screen-img" width="464" height="1024" decoding="async">
                 </div>
               </div>
               <div class="workflow-step-footer">
                 <div class="workflow-step-badge" aria-hidden="true">02</div>
                 <h3 class="workflow-step-title">품목 및 금액 입력</h3>
-                <p class="workflow-step-desc">작업 품목과<br>금액을 간편하게 입력</p>
+                <p class="workflow-step-desc">인건비, 자재비 등<br>품목과 금액을 입력</p>
               </div>
             </article>
 
-            <!-- STEP 03: 견적 금액 확인 -->
+            <!-- STEP 03: 결제조건 및 금액 확인 -->
             <article class="workflow-step-card" data-step="3" id="workflow-step-3">
-              <div class="workflow-phone-device" role="img" aria-label="3단계 견적 금액 확인 화면 목업">
+              <div class="workflow-phone-device" role="img" aria-label="3단계 결제조건 및 금액 확인 화면 목업">
                 <div class="workflow-phone-speaker" aria-hidden="true"></div>
                 <div class="workflow-phone-screen" data-slot="workflow-total">
-                  <div class="workflow-screen-ui" data-preview-mode="true">
-                    <span class="workflow-slot-badge">03</span>
-                    <strong class="workflow-slot-title">실제 앱 화면</strong>
-                    <span class="workflow-slot-sub">이미지 삽입 영역</span>
-                  </div>
+                  <img src="assets/workflow-step-03-total.jpg" alt="3단계 결제조건 및 금액 확인 실제 앱 화면" class="workflow-screen-img" width="464" height="1024" decoding="async">
                 </div>
               </div>
               <div class="workflow-step-footer">
                 <div class="workflow-step-badge" aria-hidden="true">03</div>
-                <h3 class="workflow-step-title">견적 금액 확인</h3>
-                <p class="workflow-step-desc">자동 계산된<br>합계 금액 확인</p>
+                <h3 class="workflow-step-title">결제조건 및 금액 확인</h3>
+                <p class="workflow-step-desc">계약금, 세금,<br>합계 금액을 확인</p>
               </div>
             </article>
 
@@ -506,17 +494,13 @@
               <div class="workflow-phone-device" role="img" aria-label="4단계 견적서 완성 화면 목업">
                 <div class="workflow-phone-speaker" aria-hidden="true"></div>
                 <div class="workflow-phone-screen" data-slot="workflow-complete">
-                  <div class="workflow-screen-ui" data-preview-mode="true">
-                    <span class="workflow-slot-badge">04</span>
-                    <strong class="workflow-slot-title">실제 앱 화면</strong>
-                    <span class="workflow-slot-sub">이미지 삽입 영역</span>
-                  </div>
+                  <img src="assets/workflow-step-04-complete.jpg" alt="4단계 견적서 완성 실제 앱 화면" class="workflow-screen-img" width="464" height="1024" decoding="async">
                 </div>
               </div>
               <div class="workflow-step-footer">
                 <div class="workflow-step-badge" aria-hidden="true">04</div>
                 <h3 class="workflow-step-title">견적서 완성</h3>
-                <p class="workflow-step-desc">작성한 견적서<br>최종 내용 확인</p>
+                <p class="workflow-step-desc">미리보기로 최종 내용을<br>확인하고 발행</p>
               </div>
             </article>
 
@@ -532,7 +516,7 @@
             <div class="workflow-dots" id="workflow-dots" role="tablist" aria-label="단계 선택">
               <button type="button" class="workflow-dot active" data-index="0" role="tab" aria-selected="true" aria-label="1단계 고객 정보 입력"></button>
               <button type="button" class="workflow-dot" data-index="1" role="tab" aria-selected="false" aria-label="2단계 품목 및 금액 입력"></button>
-              <button type="button" class="workflow-dot" data-index="2" role="tab" aria-selected="false" aria-label="3단계 견적 금액 확인"></button>
+              <button type="button" class="workflow-dot" data-index="2" role="tab" aria-selected="false" aria-label="3단계 결제조건 및 금액 확인"></button>
               <button type="button" class="workflow-dot" data-index="3" role="tab" aria-selected="false" aria-label="4단계 견적서 완성"></button>
             </div>
             <button type="button" class="workflow-nav-btn next" id="workflow-next-btn" aria-label="다음 단계 보기">

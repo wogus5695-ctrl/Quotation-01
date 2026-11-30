@@ -3209,6 +3209,10 @@
   word-break: keep-all;
 }
 
+.main-landing .workflow-title-highlight {
+  color: #60A5FA;
+}
+
 .main-landing .workflow-desc {
   font-size: 18px;
   font-weight: 400;
@@ -3247,22 +3251,15 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
-  align-items: flex-end;
+  align-items: start;
   position: relative;
   width: 100%;
   box-sizing: border-box;
 }
 
-/* 공통 수평 연결선 (PC 전용) */
+/* 공통 수평 연결선 (PC 전용 - 배지 간 일체형 가이드라인으로 대체) */
 .main-landing .workflow-track-line {
-  position: absolute;
-  left: 30px;
-  right: 30px;
-  bottom: 104px;
-  height: 1.5px;
-  border-bottom: 1.5px dashed #4B5563;
-  z-index: 1;
-  pointer-events: none;
+  display: none;
 }
 
 /* 각 단계 카드 */
@@ -3276,31 +3273,45 @@
   box-sizing: border-box;
 }
 
-/* PC 스마트폰 높낮이 차이 (Staggered offset) */
-.main-landing .workflow-step-card[data-step="1"] .workflow-phone-device {
-  transform: translateY(0);
-}
-.main-landing .workflow-step-card[data-step="2"] .workflow-phone-device {
-  transform: translateY(-24px);
-}
-.main-landing .workflow-step-card[data-step="3"] .workflow-phone-device {
-  transform: translateY(-40px);
-}
-.main-landing .workflow-step-card[data-step="4"] .workflow-phone-device {
-  transform: translateY(0);
+/* 4단계 배지 간 정밀 점선 연결선 (01 → 02 → 03 → 04) */
+.main-landing .workflow-step-card:not(:last-child) .workflow-step-footer::after {
+  content: '';
+  position: absolute;
+  top: 13px; /* 26px 배지 수직 정중앙 */
+  left: 50%;
+  width: calc(100% + 24px); /* 현재 카드 중앙부터 다음 카드 중앙까지 */
+  height: 0;
+  border-top: 1.5px dashed rgba(96, 165, 250, 0.4);
+  z-index: 1;
+  pointer-events: none;
 }
 
-/* 스마트폰 목업 */
+/* PC 스마트폰 하단 기준선 수평 정렬 (Unified Horizontal Baseline) */
+.main-landing .workflow-step-card[data-step="1"] .workflow-phone-device,
+.main-landing .workflow-step-card[data-step="2"] .workflow-phone-device,
+.main-landing .workflow-step-card[data-step="3"] .workflow-phone-device,
+.main-landing .workflow-step-card[data-step="4"] .workflow-phone-device {
+  transform: none;
+}
+
+/* 스마트폰 목업 - 4개 동일 크기, 동일 프레임 스타일 */
 .main-landing .workflow-phone-device {
-  width: 185px;
+  width: 100%;
+  max-width: 196px;
   background: #181818;
-  border-radius: 30px;
+  border-radius: 28px;
   padding: 7px;
   box-shadow: 0 20px 48px -8px rgba(0, 0, 0, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-sizing: border-box;
-  margin-bottom: 24px;
-  transition: transform 0.3s ease;
+  margin: 0 auto 24px auto;
+  transform: none !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.main-landing .workflow-step-card:hover .workflow-phone-device {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 26px 54px -6px rgba(0, 0, 0, 0.75);
 }
 
 .main-landing .workflow-phone-speaker {
@@ -3312,52 +3323,23 @@
 }
 
 .main-landing .workflow-phone-screen {
-  background: #F8FAFC;
-  border-radius: 24px;
+  background: #0F172A;
+  border-radius: 21px;
   overflow: hidden;
   position: relative;
-  min-height: 360px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border: 1px dashed #CBD5E1;
+  width: 100%;
+  aspect-ratio: 464 / 1024;
+  border: none;
   box-sizing: border-box;
+  display: block;
 }
 
-.main-landing .workflow-screen-ui {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  text-align: center;
-}
-
-.main-landing .workflow-slot-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  background: #1769DC;
-  color: #FFFFFF;
-  border-radius: 50%;
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-.main-landing .workflow-slot-title {
-  font-size: 13px;
-  font-weight: 700;
-  color: #1E293B;
-  margin-bottom: 4px;
-}
-
-.main-landing .workflow-slot-sub {
-  font-size: 10.5px;
-  color: #64748B;
+.main-landing .workflow-screen-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
 }
 
 /* 하단 단계 설명 */
@@ -3365,15 +3347,17 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
   width: 100%;
+  position: relative;
 }
 
 .main-landing .workflow-step-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   background: #1769DC;
   color: #FFFFFF;
   border-radius: 6px;
@@ -3381,13 +3365,16 @@
   font-weight: 800;
   margin-bottom: 12px;
   box-shadow: 0 4px 10px rgba(23, 105, 220, 0.35);
+  position: relative;
+  z-index: 2;
 }
 
 .main-landing .workflow-step-title {
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 700;
   color: #FFFFFF;
   margin: 0 0 6px 0;
+  line-height: 1.35;
   word-break: keep-all;
 }
 
@@ -3409,35 +3396,28 @@
   }
 
   .main-landing .workflow-panel {
-    padding: 36px 24px 32px 24px;
+    padding: 36px 20px 32px 20px;
   }
 
   .main-landing .workflow-scroll-track {
-    gap: clamp(8px, 1.8vw, 16px);
+    gap: 16px;
   }
 
-  .main-landing .workflow-track-line {
-    left: 20px;
-    right: 20px;
-    bottom: 96px;
+  .main-landing .workflow-step-card:not(:last-child) .workflow-step-footer::after {
+    width: calc(100% + 16px);
   }
 
   .main-landing .workflow-phone-device {
-    width: 100%;
-    max-width: 168px;
+    max-width: 172px;
     margin-bottom: 20px;
   }
 
-  .main-landing .workflow-phone-screen {
-    min-height: 330px;
-  }
-
   .main-landing .workflow-step-title {
-    font-size: 15.5px;
+    font-size: 15px;
   }
 
   .main-landing .workflow-step-desc {
-    font-size: 12.5px;
+    font-size: 12px;
   }
 }
 
@@ -3496,6 +3476,10 @@
     display: none;
   }
 
+  .main-landing .workflow-step-card:not(:last-child) .workflow-step-footer::after {
+    display: none;
+  }
+
   /* 모바일 단일 활성 카드 캐러셀 (Single Active Slide Architecture) */
   .main-landing .workflow-scroll-track {
     display: flex;
@@ -3537,15 +3521,16 @@
 
   .main-landing .workflow-step-card .workflow-phone-device {
     transform: none !important;
-    width: 200px;
-    border-radius: 32px;
+    width: 100%;
+    max-width: 210px;
+    border-radius: 30px;
     padding: 7px;
     margin: 0 auto 18px auto;
   }
 
   .main-landing .workflow-phone-screen {
-    min-height: 380px;
-    border-radius: 26px;
+    min-height: unset;
+    border-radius: 23px;
   }
 
   .main-landing .workflow-step-footer {
@@ -3630,11 +3615,11 @@
   }
 
   .main-landing .workflow-step-card .workflow-phone-device {
-    width: 180px;
+    max-width: 180px;
   }
 
   .main-landing .workflow-phone-screen {
-    min-height: 340px;
+    min-height: unset;
   }
 }
 
@@ -3653,11 +3638,11 @@
   }
 
   .main-landing .workflow-step-card .workflow-phone-device {
-    width: 168px;
+    max-width: 165px;
   }
 
   .main-landing .workflow-phone-screen {
-    min-height: 320px;
+    min-height: unset;
   }
 }
 
