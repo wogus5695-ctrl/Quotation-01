@@ -547,8 +547,8 @@
         <div class="stamp-mobile-header">
           <span class="stamp-eyebrow">04 / STAMP & PDF EXPORT</span>
           <h2 class="stamp-title">
-            도장 날인부터<br>
-            PDF 발행까지,<br>
+            <span class="stamp-title-highlight">도장 날인부터</span><br>
+            <span class="stamp-title-highlight">PDF 발행까지,</span><br>
             한 번에 끝내세요.
           </h2>
           <p class="stamp-desc">
@@ -570,29 +570,40 @@
                   <div class="stamp-phone-app-header">견적서 미리보기</div>
                   <div class="stamp-phone-doc-preview">
                     <div class="stamp-phone-doc-title">견 적 서</div>
+                    <div class="stamp-phone-doc-meta">
+                      <span>고객: 김나라 귀하</span>
+                      <span>1,155,000원</span>
+                    </div>
                     <div class="stamp-phone-doc-lines">
                       <span class="stamp-phone-line l-80"></span>
                       <span class="stamp-phone-line l-60"></span>
                     </div>
                     <div class="stamp-phone-doc-table">
-                      <div class="stamp-phone-table-header"></div>
-                      <div class="stamp-phone-table-row"></div>
-                      <div class="stamp-phone-table-row"></div>
+                      <div class="stamp-phone-table-header">
+                        <span>품목</span><span>단가</span><span>금액</span>
+                      </div>
+                      <div class="stamp-phone-table-row">
+                        <span>인건비</span><span>200,000</span><span>400,000</span>
+                      </div>
+                      <div class="stamp-phone-table-row">
+                        <span>자재비</span><span>500,000</span><span>500,000</span>
+                      </div>
                     </div>
                     <div class="stamp-phone-doc-stamp" aria-hidden="true">
-                      <span>도장</span>
+                      <img src="assets/business-stamp-detail.png" alt="도장" class="stamp-phone-stamp-img" width="22" height="22">
                     </div>
                   </div>
-                  <div class="stamp-phone-pdf-btn">PDF 발행</div>
+                  <div class="stamp-phone-pdf-btn">발행하기</div>
                 </div>
               </div>
 
-              <!-- Floating UI 01: 회사 도장 날인 -->
-              <div class="stamp-floating-card stamp-card-seal" data-slot="export-stamp-detail">
-                <div class="stamp-card-title">회사 도장 날인</div>
-                <div class="stamp-seal-badge" aria-hidden="true">
-                  <div class="stamp-seal-circle">
-                    <span>도장</span>
+              <!-- Floating UI 01: 회사 도장 날인 그룹 -->
+              <div class="stamp-group-seal">
+                <div class="stamp-connector-label">회사 도장 날인</div>
+                <div class="stamp-connector-line" aria-hidden="true"></div>
+                <div class="stamp-floating-card stamp-card-seal" data-slot="export-stamp-detail">
+                  <div class="stamp-seal-badge" aria-label="회사 도장 날인">
+                    <img src="assets/business-stamp-detail.png" alt="회사 도장" class="stamp-seal-img" width="44" height="44">
                   </div>
                 </div>
               </div>
@@ -602,65 +613,85 @@
                 <div class="stamp-a4-inner">
                   <div class="stamp-a4-header">
                     <h3 class="stamp-a4-title">견 적 서</h3>
+                    <!-- A4 문서 위 붉은색 회사 도장 (사업자 정보 인근 상단 우측) -->
+                    <div class="stamp-a4-seal-stamp" aria-hidden="true">
+                      <img src="assets/business-stamp-detail.png" alt="견적비서 직인" class="stamp-a4-stamp-img" width="36" height="36">
+                    </div>
                   </div>
 
                   <!-- 사업자 및 고객 정보 라인 -->
                   <div class="stamp-a4-info-grid">
                     <div class="stamp-a4-info-col">
-                      <span class="stamp-a4-line l-80"></span>
-                      <span class="stamp-a4-line l-60"></span>
-                      <span class="stamp-a4-line l-90"></span>
+                      <div class="stamp-a4-info-item"><strong>고객명:</strong> 김나라 귀하</div>
+                      <div class="stamp-a4-info-item"><strong>견적일자:</strong> 2026.11.30</div>
                     </div>
-                    <div class="stamp-a4-info-col">
-                      <span class="stamp-a4-line l-70"></span>
-                      <span class="stamp-a4-line l-85"></span>
-                      <span class="stamp-a4-line l-50"></span>
+                    <div class="stamp-a4-info-col stamp-a4-supplier-col">
+                      <div class="stamp-a4-info-item"><strong>상호:</strong> 샘플나라</div>
+                      <div class="stamp-a4-info-item"><strong>대표:</strong> 홍길동</div>
                     </div>
                   </div>
 
                   <!-- 품목 테이블 형태 -->
                   <div class="stamp-a4-table">
                     <div class="stamp-a4-thead">
-                      <div class="stamp-a4-th w-40"></div>
-                      <div class="stamp-a4-th w-20"></div>
-                      <div class="stamp-a4-th w-20"></div>
-                      <div class="stamp-a4-th w-20"></div>
+                      <div class="stamp-a4-th th-name">품목</div>
+                      <div class="stamp-a4-th th-qty">수량</div>
+                      <div class="stamp-a4-th th-price">단가</div>
+                      <div class="stamp-a4-th th-amount">공급가액</div>
                     </div>
                     <div class="stamp-a4-tbody">
-                      <div class="stamp-a4-tr"><div class="stamp-a4-td w-40"></div><div class="stamp-a4-td w-20"></div><div class="stamp-a4-td w-20"></div><div class="stamp-a4-td w-20"></div></div>
-                      <div class="stamp-a4-tr"><div class="stamp-a4-td w-40"></div><div class="stamp-a4-td w-20"></div><div class="stamp-a4-td w-20"></div><div class="stamp-a4-td w-20"></div></div>
-                      <div class="stamp-a4-tr"><div class="stamp-a4-td w-40"></div><div class="stamp-a4-td w-20"></div><div class="stamp-a4-td w-20"></div><div class="stamp-a4-td w-20"></div></div>
+                      <div class="stamp-a4-tr">
+                        <div class="stamp-a4-td td-name">인건비</div>
+                        <div class="stamp-a4-td td-qty">2</div>
+                        <div class="stamp-a4-td td-price">200,000</div>
+                        <div class="stamp-a4-td td-amount">400,000</div>
+                      </div>
+                      <div class="stamp-a4-tr">
+                        <div class="stamp-a4-td td-name">자재비</div>
+                        <div class="stamp-a4-td td-qty">1</div>
+                        <div class="stamp-a4-td td-price">500,000</div>
+                        <div class="stamp-a4-td td-amount">500,000</div>
+                      </div>
+                      <div class="stamp-a4-tr">
+                        <div class="stamp-a4-td td-name">기타경비</div>
+                        <div class="stamp-a4-td td-qty">1</div>
+                        <div class="stamp-a4-td td-price">150,000</div>
+                        <div class="stamp-a4-td td-amount">150,000</div>
+                      </div>
                     </div>
+                  </div>
+
+                  <!-- 소계 및 세액 안내 -->
+                  <div class="stamp-a4-subtotals">
+                    <span>공급가액 1,050,000원</span>
+                    <span>세액 105,000원</span>
                   </div>
 
                   <!-- 합계 금액 강조 영역 -->
                   <div class="stamp-a4-total-bar">
-                    <span class="stamp-a4-total-label">합계</span>
-                    <strong class="stamp-a4-total-amount">1,650,000원</strong>
+                    <span class="stamp-a4-total-label">합계 금액</span>
+                    <strong class="stamp-a4-total-amount">1,155,000원</strong>
                   </div>
 
-                  <!-- A4 문서 위 붉은색 회사 도장 -->
-                  <div class="stamp-a4-seal-stamp" aria-hidden="true">
-                    <div class="stamp-red-circle">
-                      <span>도장</span>
-                    </div>
-                  </div>
                 </div>
               </div>
 
-              <!-- Floating UI 02: 견적서 발행 완료 -->
-              <div class="stamp-floating-card stamp-card-export" data-slot="export-share-detail">
-                <div class="stamp-card-pdf-icon" aria-hidden="true">PDF</div>
-                <div class="stamp-card-export-text">
-                  <div class="stamp-card-title">견적서 발행 완료</div>
-                  <div class="stamp-card-sub">PDF 저장 및 공유</div>
+              <!-- Floating UI 02: PDF 저장 및 공유 그룹 -->
+              <div class="stamp-group-export">
+                <div class="stamp-connector-label">PDF 저장 및 공유</div>
+                <div class="stamp-connector-line" aria-hidden="true"></div>
+                <div class="stamp-floating-card stamp-card-export" data-slot="export-share-detail">
+                  <div class="stamp-card-pdf-icon" aria-hidden="true">PDF</div>
+                  <div class="stamp-card-export-text">
+                    <div class="stamp-card-title">견적서 발행 완료</div>
+                  </div>
                 </div>
               </div>
 
             </div>
 
-            <!-- 모바일 전용 비주얼 캡션 (디자인 검수용) -->
-            <p class="stamp-visual-caption" aria-hidden="true">견적서 발행 디자인 프리뷰</p>
+            <!-- 모바일/공통 비주얼 캡션 -->
+            <p class="stamp-visual-caption" aria-hidden="true">견적서 날인 및 PDF 발행 화면 (예시)</p>
           </div>
 
           <!-- 우측: 텍스트 콘텐츠 영역 (PC) -->
@@ -668,8 +699,8 @@
             <div class="stamp-desktop-header">
               <span class="stamp-eyebrow">04 / STAMP & PDF EXPORT</span>
               <h2 class="stamp-title">
-                도장 날인부터<br>
-                PDF 발행까지,<br>
+                <span class="stamp-title-highlight">도장 날인부터</span><br>
+                <span class="stamp-title-highlight">PDF 발행까지,</span><br>
                 한 번에 끝내세요.
               </h2>
               <p class="stamp-desc">
@@ -687,7 +718,7 @@
                     <polyline points="9 12 12 15 16 9"></polyline>
                   </svg>
                 </span>
-                <span>회사 도장 날인</span>
+                <span class="stamp-feature-text">회사 도장 날인</span>
               </li>
               <li>
                 <span class="checklist-icon" aria-hidden="true">
@@ -696,7 +727,7 @@
                     <polyline points="9 12 12 15 16 9"></polyline>
                   </svg>
                 </span>
-                <span>PDF 견적서 저장 및 공유</span>
+                <span class="stamp-feature-text">PDF 견적서 저장 및 공유</span>
               </li>
             </ul>
           </div>
@@ -717,7 +748,7 @@
           <span class="suite-main-eyebrow">05 / BUSINESS SUITE</span>
           <h2 class="suite-main-title">
             견적서 작성은 시작일 뿐,<br class="suite-pc-br">
-            현장 서류 업무까지 간편하게.
+            <span class="suite-title-highlight">현장 서류 업무까지 간편하게.</span>
           </h2>
           <p class="suite-main-subtitle">
             작성한 견적서를 활용한 후속 문서 발행부터<br class="suite-pc-br">
@@ -734,7 +765,7 @@
               <!-- 좌측 문안 영역 (PC 38%) -->
               <div class="suite-card-copy">
                 <span class="suite-card-eyebrow">01 / DOCUMENT CONNECTION</span>
-                <h3 class="suite-card-title">한 번 작성한 견적서,<br class="suite-card-br">다음 서류에도 활용하세요.</h3>
+                <h3 class="suite-card-title">한 번 작성한 견적서,<br class="suite-card-br"><span class="suite-title-highlight">다음 서류에도 활용하세요.</span></h3>
                 <p class="suite-card-desc">기존 견적서 정보를 활용해 필요한 후속 문서를 간편하게 작성하세요.</p>
               </div>
 
@@ -748,7 +779,7 @@
                       <div class="suite-phone-app-header">견적서 작성 완료</div>
                       <div class="suite-phone-doc-preview">
                         <div class="suite-mini-doc-title">견적서 #2026-11</div>
-                        <div class="suite-mini-doc-client">고객: 성산 인테리어</div>
+                        <div class="suite-mini-doc-client">고객: 김나라 귀하</div>
                         <div class="suite-mini-line-wrap">
                           <div class="suite-mini-line suite-line-w80"></div>
                           <div class="suite-mini-line suite-line-w60"></div>
@@ -756,7 +787,7 @@
                         </div>
                         <div class="suite-mini-total-box">
                           <span>합계금액</span>
-                          <strong>1,650,000원</strong>
+                          <strong>1,155,000원</strong>
                         </div>
                       </div>
                       <div class="suite-phone-action-btn">
@@ -768,15 +799,15 @@
                   <!-- Hub & Spoke 연결선 (SVG) -->
                   <svg class="suite-hub-connector" viewBox="0 0 48 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <!-- 중앙 허브 점선 -->
-                    <path d="M 0 90 L 24 90" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <path d="M 0 90 L 24 90" stroke="rgba(96,165,250,0.45)" stroke-width="1.5" stroke-dasharray="3 3"/>
                     <!-- 1. 계약서 라인 -->
-                    <path d="M 24 90 C 36 90, 36 22, 48 22" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <path d="M 24 90 C 36 90, 36 22, 48 22" stroke="rgba(96,165,250,0.45)" stroke-width="1.5" stroke-dasharray="3 3"/>
                     <!-- 2. 거래명세서 라인 -->
-                    <path d="M 24 90 C 36 90, 36 68, 48 68" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <path d="M 24 90 C 36 90, 36 68, 48 68" stroke="rgba(96,165,250,0.45)" stroke-width="1.5" stroke-dasharray="3 3"/>
                     <!-- 3. 청구서 라인 -->
-                    <path d="M 24 90 C 36 90, 36 112, 48 112" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <path d="M 24 90 C 36 90, 36 112, 48 112" stroke="rgba(96,165,250,0.45)" stroke-width="1.5" stroke-dasharray="3 3"/>
                     <!-- 4. 영수증 라인 -->
-                    <path d="M 24 90 C 36 90, 36 158, 48 158" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <path d="M 24 90 C 36 90, 36 158, 48 158" stroke="rgba(96,165,250,0.45)" stroke-width="1.5" stroke-dasharray="3 3"/>
                   </svg>
 
                   <!-- 4종 후속 문서 카드 목록 (data-slot: suite-badge-docs) -->
@@ -810,7 +841,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="suite-visual-caption">후속 문서 연결 디자인 프리뷰</div>
+                <div class="suite-visual-caption">후속 문서 연결 화면 (예시)</div>
               </div>
             </div>
           </article>
@@ -821,6 +852,9 @@
               <!-- 좌측 비주얼 영역 (PC 55%): 외부 문서 불러오기 목업 + A4 외부 수신 서류 프리뷰 + 도장 날인 -->
               <div class="suite-card-visual suite-visual-stamp">
                 <div class="suite-stamp-stage" data-slot="suite-mockup-external-stamp">
+                  <!-- 외부 기능 안내 라벨 -->
+                  <div class="suite-ext-connector-label">외부 서류 도장 날인</div>
+
                   <!-- 외부 서류 불러오기 스마트폰 목업 (후방 좌측) -->
                   <div class="suite-ext-phone-mockup">
                     <div class="suite-phone-speaker"></div>
@@ -860,19 +894,19 @@
                         <div class="suite-table-row"></div>
                       </div>
                     </div>
-                    <!-- 붉은색 회사 도장 날인 그래픽 -->
+                    <!-- 붉은색 회사 도장 날인 그래픽 (재활용 도장 PNG) -->
                     <div class="suite-ext-seal-stamp" aria-label="회사 도장 날인 위치">
-                      <div class="suite-red-seal-circle">도장</div>
+                      <img src="assets/business-stamp-detail.png" alt="외부 서류 도장 날인 예시" class="suite-ext-stamp-img" width="44" height="44">
                     </div>
                   </div>
                 </div>
-                <div class="suite-visual-caption">외부 서류 도장 날인 디자인 프리뷰</div>
+                <div class="suite-visual-caption">외부 서류 도장 날인 화면 (예시)</div>
               </div>
 
               <!-- 우측 문안 영역 (PC 45%) -->
               <div class="suite-card-copy">
                 <span class="suite-card-eyebrow">02 / EXTERNAL STAMP</span>
-                <h3 class="suite-card-title">받은 서류에도<br class="suite-card-br">회사 도장을 간편하게.</h3>
+                <h3 class="suite-card-title">받은 서류에도<br class="suite-card-br"><span class="suite-title-highlight">회사 도장을 간편하게.</span></h3>
                 <p class="suite-card-desc">거래처에서 받은 PDF나 사진 서류에도 회사 도장을 날인하세요.</p>
               </div>
             </div>
