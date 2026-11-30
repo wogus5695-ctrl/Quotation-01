@@ -1055,27 +1055,31 @@
 
 /* 커넥터 1: 좌측 고객 정보 */
 .main-landing .connector-left {
-  left: 45px;
-  top: 85px;
+  right: calc(50% + 174px);
+  left: auto;
+  top: 96px;
+  width: 230px;
 }
 
 .main-landing .connector-left .connector-label {
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .main-landing .connector-left .connector-line {
-  width: 200px;
-  height: 52px;
+  width: 100%;
+  height: 42px;
   border-top: 1.5px dashed #BFDBFE;
   border-left: 1.5px dashed #BFDBFE;
-  border-top-left-radius: 10px;
+  border-top-left-radius: 8px;
 }
 
 /* 커넥터 2: 우측 상단 금액 자동 합계 */
 .main-landing .connector-right {
-  right: 35px;
-  top: 18px;
-  text-align: right;
+  left: calc(50% + 174px);
+  right: auto;
+  top: 10px;
+  width: 200px;
+  text-align: left;
 }
 
 .main-landing .connector-right .connector-label {
@@ -1083,19 +1087,21 @@
 }
 
 .main-landing .connector-right .connector-line {
-  width: 140px;
+  width: 100%;
   height: 20px;
   border-top: 1.5px dashed #BFDBFE;
   border-right: 1.5px dashed #BFDBFE;
-  border-top-right-radius: 10px;
-  margin-left: auto;
+  border-top-right-radius: 8px;
+  margin-left: 0;
 }
 
 /* 커넥터 3: 우측 하단 견적서 간편 발행 */
 .main-landing .connector-issue {
-  right: 35px;
-  top: 128px;
-  text-align: right;
+  left: calc(50% + 174px);
+  right: auto;
+  top: 140px;
+  width: 200px;
+  text-align: left;
 }
 
 .main-landing .connector-issue .connector-label {
@@ -1103,19 +1109,20 @@
 }
 
 .main-landing .connector-issue .connector-line {
-  width: 140px;
-  height: 20px;
+  width: 100%;
+  height: 14px;
   border-top: 1.5px dashed #BFDBFE;
   border-right: 1.5px dashed #BFDBFE;
-  border-top-right-radius: 10px;
-  margin-left: auto;
+  border-top-right-radius: 8px;
+  margin-left: 0;
 }
 
 /* Floating Card 1: 고객 정보 (막대 이탈 버그 교정) */
 .main-landing .floating-card-customer {
-  left: 45px;
-  top: 145px;
-  width: 240px;
+  right: calc(50% + 174px);
+  left: auto;
+  top: 150px;
+  width: 230px;
   padding: 16px 18px;
 }
 
@@ -1208,8 +1215,9 @@
 
 /* Floating Card 2: 최종 견적 금액 */
 .main-landing .floating-card-total {
-  right: 30px;
-  top: 48px;
+  left: calc(50% + 174px);
+  right: auto;
+  top: 40px;
   width: 200px;
   padding: 12px 16px;
 }
@@ -1242,10 +1250,11 @@
 
 /* Floating Card 3: 견적서 발행 (우측 하단) */
 .main-landing .floating-card-issue {
-  right: 30px;
-  top: 168px;
+  left: calc(50% + 174px);
+  right: auto;
+  top: 178px;
   bottom: auto;
-  width: 195px;
+  width: 200px;
   padding: 8px 8px 10px;
   display: flex;
   flex-direction: column;
@@ -1292,52 +1301,65 @@
 
 @media (max-width: 1024px) {
   .main-landing .connector-left {
-    left: 20px;
+    right: calc(50% + 158px);
+    left: auto;
     top: 90px;
+    width: 210px;
   }
 
   .main-landing .connector-left .connector-line {
-    width: 170px;
+    width: 100%;
     height: 48px;
   }
 
   .main-landing .floating-card-customer {
-    left: 20px;
+    right: calc(50% + 158px);
+    left: auto;
     top: 146px;
-    width: 205px;
+    width: 210px;
   }
 
   .main-landing .connector-right {
-    right: 20px;
-    top: 25px;
+    left: calc(50% + 158px);
+    right: auto;
+    top: 15px;
+    width: 190px;
+    text-align: left;
   }
 
   .main-landing .connector-right .connector-line {
-    width: 120px;
+    width: 100%;
     height: 22px;
+    margin-left: 0;
   }
 
   .main-landing .floating-card-total {
-    right: 20px;
-    top: 55px;
-    width: 185px;
+    left: calc(50% + 158px);
+    right: auto;
+    top: 45px;
+    width: 190px;
   }
 
   .main-landing .connector-issue {
-    right: 20px;
-    top: 132px;
+    left: calc(50% + 158px);
+    right: auto;
+    top: 142px;
+    width: 190px;
+    text-align: left;
   }
 
   .main-landing .connector-issue .connector-line {
-    width: 120px;
-    height: 20px;
+    width: 100%;
+    height: 16px;
+    margin-left: 0;
   }
 
   .main-landing .floating-card-issue {
-    right: 20px;
-    top: 162px;
+    left: calc(50% + 158px);
+    right: auto;
+    top: 178px;
     bottom: auto;
-    width: 185px;
+    width: 190px;
   }
 }
 
@@ -1479,7 +1501,9 @@
 
   .main-landing .connector-left {
     left: 6px;
+    right: auto;
     top: 32px;
+    width: auto;
   }
 
   .main-landing .connector-left .connector-line {
@@ -1494,6 +1518,7 @@
   /* 고객 정보 카드: 좌측 상단 배치 */
   .main-landing .floating-card-customer {
     left: 6px;
+    right: auto;
     top: 60px;
     width: 126px;
     padding: 6px 8px;
@@ -1502,7 +1527,9 @@
 
   .main-landing .connector-right {
     right: 6px;
+    left: auto;
     top: 32px;
+    width: auto;
     text-align: right;
   }
 
@@ -1519,6 +1546,7 @@
   /* 견적 금액 카드: 폰 상단 우측에 배치 */
   .main-landing .floating-card-total {
     right: 6px;
+    left: auto;
     top: 60px;
     bottom: auto;
     width: 124px;
@@ -1541,7 +1569,9 @@
 
   .main-landing .connector-issue {
     right: 6px;
+    left: auto;
     top: 200px;
+    width: auto;
     text-align: right;
   }
 
@@ -1560,6 +1590,7 @@
     display: flex;
     flex-direction: column;
     right: 6px;
+    left: auto;
     top: auto;
     bottom: 10px;
     width: 124px;
