@@ -724,6 +724,10 @@
   word-break: keep-all;
 }
 
+.main-landing .landing-hero-title .hero-title-highlight {
+  color: #1D64F2;
+}
+
 .main-landing .landing-hero-desc {
   font-size: 17.5px;
   font-weight: 450;
@@ -1028,7 +1032,7 @@
   box-sizing: border-box;
 }
 
-/* 점선 커넥터 & 라벨 */
+/* 점선 커넥터 & 라벨 공통 스타일 */
 .main-landing .landing-hero-connector {
   position: absolute;
   z-index: 3;
@@ -1036,17 +1040,23 @@
 }
 
 .main-landing .connector-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: #64748B;
-  display: block;
+  display: inline-block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1D64F2;
+  background-color: #EFF6FF;
+  border-radius: 7px;
+  padding: 4px 10px;
+  line-height: 1.25;
+  letter-spacing: -0.2px;
   white-space: nowrap;
+  box-sizing: border-box;
 }
 
-/* 커넥터 좌측 */
+/* 커넥터 1: 좌측 고객 정보 */
 .main-landing .connector-left {
-  left: 50px;
-  top: 90px;
+  left: 45px;
+  top: 85px;
 }
 
 .main-landing .connector-left .connector-label {
@@ -1054,30 +1064,50 @@
 }
 
 .main-landing .connector-left .connector-line {
-  width: 210px;
-  height: 54px;
-  border-top: 1.5px dashed #CBD5E1;
-  border-left: 1.5px dashed #CBD5E1;
-  border-top-left-radius: 12px;
+  width: 200px;
+  height: 52px;
+  border-top: 1.5px dashed #BFDBFE;
+  border-left: 1.5px dashed #BFDBFE;
+  border-top-left-radius: 10px;
 }
 
-/* 커넥터 우측 */
+/* 커넥터 2: 우측 상단 금액 자동 합계 */
 .main-landing .connector-right {
-  right: 40px;
-  top: 35px;
+  right: 35px;
+  top: 18px;
   text-align: right;
 }
 
 .main-landing .connector-right .connector-label {
-  margin-bottom: 8px;
+  margin-bottom: 5px;
 }
 
 .main-landing .connector-right .connector-line {
-  width: 150px;
-  height: 35px;
-  border-top: 1.5px dashed #CBD5E1;
-  border-right: 1.5px dashed #CBD5E1;
-  border-top-right-radius: 12px;
+  width: 140px;
+  height: 20px;
+  border-top: 1.5px dashed #BFDBFE;
+  border-right: 1.5px dashed #BFDBFE;
+  border-top-right-radius: 10px;
+  margin-left: auto;
+}
+
+/* 커넥터 3: 우측 하단 견적서 간편 발행 */
+.main-landing .connector-issue {
+  right: 35px;
+  top: 128px;
+  text-align: right;
+}
+
+.main-landing .connector-issue .connector-label {
+  margin-bottom: 5px;
+}
+
+.main-landing .connector-issue .connector-line {
+  width: 140px;
+  height: 20px;
+  border-top: 1.5px dashed #BFDBFE;
+  border-right: 1.5px dashed #BFDBFE;
+  border-top-right-radius: 10px;
   margin-left: auto;
 }
 
@@ -1179,19 +1209,19 @@
 /* Floating Card 2: 최종 견적 금액 */
 .main-landing .floating-card-total {
   right: 30px;
-  top: 75px;
+  top: 48px;
   width: 200px;
   padding: 12px 16px;
 }
 
 .main-landing .floating-card-total .floating-card-caption {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   color: #64748B;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
-.main-landing .floating-card-caption-tag {
+.main-landing .floating-card-total .floating-card-caption-tag {
   font-size: 10.5px;
   font-weight: 400;
   color: #94A3B8;
@@ -1213,55 +1243,14 @@
 /* Floating Card 3: 견적서 발행 (우측 하단) */
 .main-landing .floating-card-issue {
   right: 30px;
-  top: 155px;
+  top: 168px;
   bottom: auto;
-  width: 200px;
-  padding: 10px 10px 12px;
+  width: 195px;
+  padding: 8px 8px 10px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0;
   border-radius: 16px;
-}
-
-.main-landing .floating-issue-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.main-landing .floating-pdf-icon {
-  background-color: #F1F5F9;
-  border-radius: 8px;
-  width: 32px;
-  height: 32px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #475569;
-  flex-shrink: 0;
-}
-
-.main-landing .floating-pdf-text {
-  font-size: 8.5px;
-  font-weight: 800;
-  letter-spacing: -0.2px;
-  margin-top: -2px;
-}
-
-.main-landing .floating-issue-info strong {
-  display: block;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #1E293B;
-  line-height: 1.25;
-}
-
-.main-landing .floating-issue-info span {
-  display: block;
-  font-size: 10.5px;
-  color: #94A3B8;
-  margin-top: 2px;
 }
 
 .main-landing .floating-issue-thumb {
@@ -1302,27 +1291,53 @@
    -------------------------------------------------------------------------- */
 
 @media (max-width: 1024px) {
-  .main-landing .landing-hero-connector {
-    display: none;
+  .main-landing .connector-left {
+    left: 20px;
+    top: 90px;
+  }
+
+  .main-landing .connector-left .connector-line {
+    width: 170px;
+    height: 48px;
   }
 
   .main-landing .floating-card-customer {
     left: 20px;
-    top: 150px;
-    width: 210px;
+    top: 146px;
+    width: 205px;
+  }
+
+  .main-landing .connector-right {
+    right: 20px;
+    top: 25px;
+  }
+
+  .main-landing .connector-right .connector-line {
+    width: 120px;
+    height: 22px;
   }
 
   .main-landing .floating-card-total {
     right: 20px;
-    top: 85px;
-    width: 190px;
+    top: 55px;
+    width: 185px;
+  }
+
+  .main-landing .connector-issue {
+    right: 20px;
+    top: 132px;
+  }
+
+  .main-landing .connector-issue .connector-line {
+    width: 120px;
+    height: 20px;
   }
 
   .main-landing .floating-card-issue {
     right: 20px;
-    top: 170px;
+    top: 162px;
     bottom: auto;
-    width: 190px;
+    width: 185px;
   }
 }
 
@@ -1451,6 +1466,31 @@
     border-radius: 12px;
   }
 
+  /* 모바일 점선 커넥터 & 라벨 공통 스타일 */
+  .main-landing .landing-hero-connector {
+    display: block;
+  }
+
+  .main-landing .connector-label {
+    font-size: 11px;
+    padding: 2.5px 7px;
+    border-radius: 6px;
+  }
+
+  .main-landing .connector-left {
+    left: 6px;
+    top: 32px;
+  }
+
+  .main-landing .connector-left .connector-line {
+    width: 90px;
+    height: 16px;
+    border-top: 1.5px dashed #BFDBFE;
+    border-left: 1.5px dashed #BFDBFE;
+    border-top-left-radius: 6px;
+    margin-bottom: 0;
+  }
+
   /* 고객 정보 카드: 좌측 상단 배치 */
   .main-landing .floating-card-customer {
     left: 6px;
@@ -1460,25 +1500,26 @@
     border-radius: 12px;
   }
 
-  .main-landing .floating-card-customer .floating-card-header strong {
-    font-size: 11px;
-    margin-bottom: 4px;
+  .main-landing .connector-right {
+    right: 6px;
+    top: 32px;
+    text-align: right;
   }
 
-  .main-landing .floating-info-label {
-    font-size: 9px;
-    width: 32px;
-  }
-
-  .main-landing .floating-info-row {
-    gap: 4px;
-    margin-bottom: 4px;
+  .main-landing .connector-right .connector-line {
+    width: 90px;
+    height: 16px;
+    border-top: 1.5px dashed #BFDBFE;
+    border-right: 1.5px dashed #BFDBFE;
+    border-top-right-radius: 6px;
+    margin-left: auto;
+    margin-bottom: 0;
   }
 
   /* 견적 금액 카드: 폰 상단 우측에 배치 */
   .main-landing .floating-card-total {
     right: 6px;
-    top: 75px;
+    top: 60px;
     bottom: auto;
     width: 124px;
     padding: 6px 8px;
@@ -1498,6 +1539,22 @@
     font-size: 12px;
   }
 
+  .main-landing .connector-issue {
+    right: 6px;
+    top: 200px;
+    text-align: right;
+  }
+
+  .main-landing .connector-issue .connector-line {
+    width: 90px;
+    height: 14px;
+    border-top: 1.5px dashed #BFDBFE;
+    border-right: 1.5px dashed #BFDBFE;
+    border-top-right-radius: 6px;
+    margin-left: auto;
+    margin-bottom: 0;
+  }
+
   /* 모바일 견적서 발행 카드 (우측 하단 배치) */
   .main-landing .floating-card-issue {
     display: flex;
@@ -1506,33 +1563,11 @@
     top: auto;
     bottom: 10px;
     width: 124px;
-    padding: 5px 6px;
+    padding: 5px;
     border-radius: 12px;
-    gap: 4px;
+    gap: 0;
     box-shadow: 0 14px 30px -6px rgba(15, 23, 42, 0.25);
     z-index: 5;
-  }
-
-  .main-landing .floating-issue-header {
-    gap: 6px;
-  }
-
-  .main-landing .floating-pdf-icon {
-    width: 20px;
-    height: 20px;
-    border-radius: 5px;
-  }
-
-  .main-landing .floating-pdf-text {
-    display: none;
-  }
-
-  .main-landing .floating-issue-info strong {
-    font-size: 10px;
-  }
-
-  .main-landing .floating-issue-info span {
-    display: none;
   }
 
   .main-landing .floating-issue-thumb {
@@ -1582,16 +1617,42 @@
     padding-top: 12px;
   }
 
+  .main-landing .connector-label {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+
+  .main-landing .connector-left {
+    left: 2px;
+    top: 32px;
+  }
+
+  .main-landing .connector-left .connector-line {
+    width: 80px;
+    height: 14px;
+  }
+
   .main-landing .floating-card-customer {
     left: 2px;
-    top: 55px;
+    top: 52px;
     width: 118px;
     padding: 5px 7px;
   }
 
+  .main-landing .connector-right {
+    right: 2px;
+    top: 32px;
+  }
+
+  .main-landing .connector-right .connector-line {
+    width: 80px;
+    height: 14px;
+  }
+
   .main-landing .floating-card-total {
     right: 2px;
-    top: 70px;
+    top: 52px;
     bottom: auto;
     width: 118px;
     padding: 5px 7px;
@@ -1601,12 +1662,22 @@
     font-size: 14.5px;
   }
 
+  .main-landing .connector-issue {
+    right: 2px;
+    top: 196px;
+  }
+
+  .main-landing .connector-issue .connector-line {
+    width: 80px;
+    height: 12px;
+  }
+
   .main-landing .floating-card-issue {
     right: 2px;
     top: auto;
     bottom: 8px;
     width: 118px;
-    padding: 4px 5px;
+    padding: 4px;
   }
 
   .main-landing .floating-issue-thumb {
@@ -1670,9 +1741,25 @@
     border-radius: 0 0 22px 22px;
   }
 
+  .main-landing .connector-label {
+    font-size: 9px;
+    padding: 1.5px 5px;
+    border-radius: 5px;
+  }
+
+  .main-landing .connector-left {
+    left: 2px;
+    top: 28px;
+  }
+
+  .main-landing .connector-left .connector-line {
+    width: 70px;
+    height: 12px;
+  }
+
   .main-landing .floating-card-customer {
     left: 2px;
-    top: 48px;
+    top: 46px;
     width: 106px;
     padding: 4px 6px;
   }
@@ -1682,9 +1769,19 @@
     margin-bottom: 4px;
   }
 
+  .main-landing .connector-right {
+    right: 2px;
+    top: 28px;
+  }
+
+  .main-landing .connector-right .connector-line {
+    width: 70px;
+    height: 12px;
+  }
+
   .main-landing .floating-card-total {
     right: 2px;
-    top: 62px;
+    top: 46px;
     bottom: auto;
     width: 106px;
     padding: 4px 6px;
@@ -1694,12 +1791,22 @@
     font-size: 13.5px;
   }
 
+  .main-landing .connector-issue {
+    right: 2px;
+    top: 186px;
+  }
+
+  .main-landing .connector-issue .connector-line {
+    width: 70px;
+    height: 10px;
+  }
+
   .main-landing .floating-card-issue {
     right: 2px;
     top: auto;
     bottom: 6px;
     width: 106px;
-    padding: 3px 4px;
+    padding: 3px;
   }
 
   .main-landing .floating-issue-thumb {
