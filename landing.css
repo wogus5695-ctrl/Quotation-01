@@ -5423,7 +5423,12 @@
   margin: 0 auto;
 }
 
-/* 02. Monthly / Yearly Subscription Cards */
+/* 02. Monthly Single Subscription Card */
+.landing-pricing-single-wrap {
+  max-width: 560px;
+  margin: 0 auto 28px;
+}
+
 .landing-pricing-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -5448,10 +5453,32 @@
   box-shadow: 0 12px 32px rgba(29, 100, 242, 0.10);
 }
 
-.pricing-card-yearly {
-  background: #FFFFFF;
-  border: 1.5px solid #E2E8F0;
-  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.04);
+.pricing-card-single {
+  background: linear-gradient(180deg, #F8FBFF 0%, #FFFFFF 36%);
+  border: 1.5px solid #93C5FD;
+  box-shadow: 0 10px 28px rgba(29, 100, 242, 0.08);
+  padding: 34px 36px 30px;
+}
+
+.pricing-card-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.pricing-pro-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #EFF6FF;
+  color: #1D64F2;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .pricing-card-top {
@@ -5460,47 +5487,8 @@
   align-items: center;
 }
 
-.pricing-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 28px;
-  margin-bottom: 6px;
-}
-
-.pricing-card-title {
-  font-size: 20px;
-  font-weight: 800;
-  color: #0F172A;
-  margin: 0;
-  letter-spacing: -0.3px;
-}
-
-.pricing-highlight-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: #1D64F2;
-  color: #FFFFFF;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.pricing-card-subtitle {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: #64748B;
-  margin: 0 0 22px;
-}
-
 .pricing-card-trial {
-  font-size: clamp(40px, 4.5vw, 48px);
+  font-size: clamp(44px, 4.5vw, 48px);
   font-weight: 900;
   color: #1D64F2;
   line-height: 1.1;
@@ -5510,17 +5498,43 @@
 
 .pricing-card-trial-sub {
   font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+  margin: 0 0 8px;
+}
+
+.pricing-card-desc {
+  font-size: 14.5px;
   font-weight: 500;
   color: #64748B;
   margin: 0;
+  line-height: 1.5;
 }
 
 .pricing-card-divider {
   height: 1px;
   width: 100%;
   background: #E2E8F0;
-  margin: 24px 0;
+  margin: 22px 0;
   border: none;
+}
+
+.pricing-card-features-wrap {
+  width: 100%;
+  padding: 2px 0;
+}
+
+.pricing-card-single .landing-pricing-features {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.pricing-card-single .landing-pricing-feature-item {
+  justify-content: flex-start;
+  font-size: 15px;
+  font-weight: 650;
 }
 
 .pricing-card-bottom {
@@ -5543,7 +5557,7 @@
   align-items: baseline;
   justify-content: center;
   gap: 4px;
-  margin-bottom: 6px;
+  margin-bottom: 0;
 }
 
 .pricing-card-price-amount {
@@ -5559,37 +5573,9 @@
   color: #64748B;
 }
 
-.pricing-card-billing-note {
-  font-size: 13.5px;
-  font-weight: 500;
-  color: #64748B;
-  margin: 4px 0 0;
-}
-
-.pricing-card-monthly-eq {
-  font-size: 15px;
-  font-weight: 600;
-  color: #1D64F2;
-  margin-bottom: 14px;
-}
-
-.pricing-card-monthly-eq strong {
-  font-weight: 800;
-}
-
-.pricing-card-savings-box {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 7px 16px;
-  border-radius: 999px;
-  background: #EFF6FF;
-  border: 1px solid #DBEAFE;
-  color: #1D64F2;
-  font-size: 13.5px;
-  font-weight: 750;
-  flex-wrap: wrap;
+.pricing-card-cta-wrap {
+  width: 100%;
+  margin-top: 18px;
 }
 
 /* 03. Common PRO Features */
@@ -5689,7 +5675,8 @@
 
 /* 06. Store Selection Area */
 .landing-pricing-store-area {
-  margin: 0 auto 32px;
+  max-width: 560px;
+  margin: 0 auto 24px;
   text-align: center;
 }
 
@@ -5697,15 +5684,14 @@
   font-size: 14px;
   font-weight: 700;
   color: #475569;
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   letter-spacing: 0.2px;
 }
 
 .landing-pricing-store-btns {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
-  flex-wrap: wrap;
 }
 
 .landing-pricing-store-btn {
@@ -5713,8 +5699,9 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-width: 190px;
-  padding: 0 26px;
+  width: 100%;
+  min-width: 0;
+  padding: 0 22px;
   height: 54px;
   border-radius: 12px;
   border: 1.5px solid #94A3B8;
@@ -5748,6 +5735,7 @@
 
 /* 07. Service Info & Compliance Accordion */
 .landing-pricing-accordion {
+  max-width: 560px;
   margin: 0 auto;
   background: #F5F7FA;
   border: 1px solid #E2E8F0;
@@ -5844,41 +5832,55 @@
     margin-bottom: 18px;
   }
 
-  .pricing-card {
-    padding: 20px 18px;
-    border-radius: 16px;
+  .pricing-card,
+  .pricing-card-single {
+    padding: 22px 18px;
+    border-radius: 18px;
   }
 
-  .pricing-card-header {
-    min-height: 24px;
-    margin-bottom: 4px;
+  .landing-pricing-single-wrap {
+    margin-bottom: 20px;
   }
 
-  .pricing-card-title {
-    font-size: 18px;
+  .pricing-card-brand-row {
+    margin-bottom: 8px;
   }
 
-  .pricing-highlight-badge {
-    font-size: 11.5px;
-    padding: 2.5px 9px;
-  }
-
-  .pricing-card-subtitle {
-    margin-bottom: 12px;
+  .pricing-pro-badge {
     font-size: 13px;
+    padding: 5px 14px;
   }
 
   .pricing-card-trial {
-    font-size: 36px;
-    margin-bottom: 4px;
+    font-size: 38px;
+    margin-bottom: 6px;
   }
 
   .pricing-card-trial-sub {
     font-size: 13.5px;
+    margin-bottom: 4px;
+  }
+
+  .pricing-card-desc {
+    font-size: 13.5px;
   }
 
   .pricing-card-divider {
-    margin: 14px 0;
+    margin: 16px 0;
+  }
+
+  .pricing-card-single .landing-pricing-features {
+    max-width: 100%;
+    gap: 12px 10px;
+  }
+
+  .pricing-card-single .landing-pricing-feature-item {
+    font-size: 13.5px;
+    gap: 8px;
+  }
+
+  .pricing-card-cta-wrap {
+    margin-top: 14px;
   }
 
   .pricing-card-price-label {
@@ -5956,7 +5958,7 @@
 
   .landing-pricing-store-btns {
     gap: 10px;
-    max-width: 440px;
+    max-width: 100%;
     margin: 0 auto;
   }
 
@@ -5999,22 +6001,25 @@
     padding: 0 14px;
   }
 
-  .pricing-card {
-    padding: 18px 14px;
+  .pricing-card,
+  .pricing-card-single {
+    padding: 20px 14px;
   }
 
   .pricing-card-trial {
-    font-size: 32px;
+    font-size: 36px;
   }
 
   .pricing-card-price-amount {
     font-size: 25px;
   }
 
+  .pricing-card-single .landing-pricing-features,
   .landing-pricing-features {
     gap: 10px 8px;
   }
 
+  .pricing-card-single .landing-pricing-feature-item,
   .landing-pricing-feature-item {
     font-size: 12.5px;
     gap: 6px;
