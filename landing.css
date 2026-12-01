@@ -2994,7 +2994,7 @@
   }
 
   .main-landing .capture-group-result {
-    bottom: 25px;
+    bottom: 52px;
     right: 8px;
     left: auto;
     align-items: flex-end;
@@ -3075,7 +3075,7 @@
   }
 
   .main-landing .capture-group-result {
-    bottom: 20px;
+    bottom: 48px;
     right: 4px;
     left: auto;
   }
@@ -3149,7 +3149,7 @@
   }
 
   .main-landing .capture-group-result {
-    bottom: 15px;
+    bottom: 62px;
     right: 2px;
     left: auto;
   }
@@ -6348,11 +6348,14 @@
   }
 
   .landing-trust-card {
-    padding: 22px 20px;
-    display: flex;
+    padding: 20px 18px;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-rows: auto auto;
     align-items: center;
     text-align: left;
-    gap: 16px;
+    column-gap: 14px;
+    row-gap: 4px;
     border-radius: 16px;
   }
 
@@ -6361,6 +6364,9 @@
   }
 
   .landing-trust-icon-box {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
     margin-bottom: 0;
     width: 44px;
     height: 44px;
@@ -6373,12 +6379,21 @@
   }
 
   .landing-trust-card-title {
-    font-size: 17px;
-    margin: 0 0 4px;
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 16.5px;
+    line-height: 1.3;
+    margin: 0;
+    word-break: keep-all;
   }
 
   .landing-trust-card-desc {
+    grid-column: 2;
+    grid-row: 2;
     font-size: 13.5px;
+    line-height: 1.45;
+    margin: 0;
+    word-break: keep-all;
   }
 
   .landing-final-cta-section {
@@ -6424,7 +6439,9 @@
 
   .landing-trust-card {
     padding: 18px 14px;
-    gap: 12px;
+    grid-template-columns: 38px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 3px;
   }
 
   .landing-trust-icon-box {
@@ -6869,6 +6886,32 @@
   .landing-floating-promotion {
     transition: none !important;
     transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   STEP 19-E — SECTION TOP TOPIC LABEL CLEANUP (PC / MO)
+   ========================================================================== */
+
+.main-landing .landing-hero-eyebrow,
+.main-landing .business-eyebrow,
+.main-landing .capture-eyebrow,
+.main-landing .workflow-eyebrow,
+.main-landing .stamp-eyebrow,
+.main-landing .suite-main-eyebrow,
+.landing-pricing-eyebrow,
+.landing-trust-eyebrow,
+.landing-final-cta-eyebrow {
+  display: none !important;
+}
+
+.landing-final-cta-badge-row {
+  margin-top: 4px;
+}
+
+@media (max-width: 768px) {
+  .main-landing .stamp-mobile-header {
+    margin-bottom: 20px;
   }
 }
 
