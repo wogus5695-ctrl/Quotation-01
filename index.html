@@ -926,22 +926,68 @@
         <div class="landing-pricing-head">
           <span class="landing-pricing-eyebrow">06 / PRICING &amp; VALUE</span>
           <h2 class="landing-pricing-title">직접 사용해 보고<br class="landing-pricing-mo-only"> 결정하세요.</h2>
-          <p class="landing-pricing-subtitle">현장에서 필요한 견적서와 서류 업무, 부담 없이 먼저 경험해 보세요.</p>
+          <p class="landing-pricing-subtitle">현장에서 필요한 견적서와 서류 업무,<br class="landing-pricing-mo-only"> 부담 없이 먼저 경험해 보세요.</p>
         </div>
 
-        <!-- 02. FREE TRIAL MAIN CARD -->
-        <div class="landing-pricing-card">
-          <div class="landing-pricing-badge-row">
-            <span class="landing-pricing-badge">AI견적 비서 PRO</span>
-          </div>
-          <span class="landing-pricing-sublabel">무료 체험 혜택</span>
-          <div class="landing-pricing-trial-amount">2주 무료</div>
-          <p class="landing-pricing-trial-desc">필요한 기능을 직접 경험해 보세요.</p>
+        <!-- 02. MONTHLY / YEARLY SUBSCRIPTION CARDS -->
+        <div class="landing-pricing-grid">
+          <!-- CARD 01: 월간 구독 (강조형) -->
+          <article class="pricing-card pricing-card-monthly">
+            <div class="pricing-card-top">
+              <div class="pricing-card-header">
+                <h3 class="pricing-card-title">월간 구독</h3>
+                <span class="pricing-highlight-badge">부담 없는 시작</span>
+              </div>
+              <p class="pricing-card-subtitle">AI견적 비서 PRO</p>
+              <div class="pricing-card-trial">2주 무료</div>
+              <p class="pricing-card-trial-sub">첫 구독 무료 체험 혜택</p>
+            </div>
 
-          <div class="landing-pricing-divider" role="separator"></div>
+            <div class="pricing-card-divider" role="separator"></div>
 
-          <!-- 03. CORE FEATURE SUMMARY (4개 대표 기능) -->
-          <div class="landing-pricing-features" aria-label="주요 제공 기능">
+            <div class="pricing-card-bottom">
+              <span class="pricing-card-price-label">무료 체험 종료 후</span>
+              <div class="pricing-card-price-row">
+                <span class="pricing-card-price-amount">9,900원</span>
+                <span class="pricing-card-price-period">/ 월</span>
+              </div>
+              <p class="pricing-card-billing-note">월 단위 구독</p>
+            </div>
+          </article>
+
+          <!-- CARD 02: 연간 구독 (기본형) -->
+          <article class="pricing-card pricing-card-yearly">
+            <div class="pricing-card-top">
+              <div class="pricing-card-header">
+                <h3 class="pricing-card-title">연간 구독</h3>
+              </div>
+              <p class="pricing-card-subtitle">AI견적 비서 PRO</p>
+              <div class="pricing-card-trial">1개월 무료</div>
+              <p class="pricing-card-trial-sub">첫 구독 무료 체험 혜택</p>
+            </div>
+
+            <div class="pricing-card-divider" role="separator"></div>
+
+            <div class="pricing-card-bottom">
+              <span class="pricing-card-price-label">무료 체험 종료 후</span>
+              <div class="pricing-card-price-row">
+                <span class="pricing-card-price-amount">99,000원</span>
+                <span class="pricing-card-price-period">/ 년</span>
+              </div>
+              <div class="pricing-card-monthly-eq">월 환산 <strong>8,250원</strong></div>
+              <div class="pricing-card-savings-box">
+                <span class="pricing-savings-rate">약 17% 할인</span>
+                <span class="pricing-savings-sep" aria-hidden="true">·</span>
+                <span class="pricing-savings-amount">연 19,800원 절약</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 03. COMMON PRO FEATURES -->
+        <div class="landing-pricing-features-area">
+          <h3 class="landing-pricing-features-title">AI견적 비서 PRO 주요 기능</h3>
+          <div class="landing-pricing-features" aria-label="AI견적 비서 PRO 주요 기능">
             <div class="landing-pricing-feature-item">
               <span class="landing-pricing-feature-icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -989,30 +1035,17 @@
               <span class="landing-pricing-feature-text">다양한 서류 발행</span>
             </div>
           </div>
-
-          <div class="landing-pricing-divider" role="separator"></div>
-
-          <!-- 04. SUBSCRIPTION PRICE (구독 가격) -->
-          <div class="landing-pricing-price-box">
-            <span class="landing-pricing-price-label">무료 체험 종료 후 PRO 구독 요금</span>
-            <div class="landing-pricing-price-row">
-              <span class="landing-pricing-price-amount">9,900원</span>
-              <span class="landing-pricing-price-period">/ 월</span>
-            </div>
-          </div>
-
-          <!-- 05. INSTALL CTA (메인 설치 버튼) -->
-          <a class="landing-pricing-main-cta" href="#pricing-store-links" data-common-cta role="button">
-            2주 무료로 앱 설치하기
-          </a>
-
-          <!-- 06. TRIAL & SUBSCRIPTION NOTICE (이용 조건 안내) -->
-          <p class="landing-pricing-condition-note">
-            무료 체험 및 구독 조건은 출시 정책 확인 후 안내됩니다.
-          </p>
         </div>
 
-        <!-- 07. STORE LINKS (스토어 선택 및 다운로드 안내) -->
+        <!-- 04. PRIMARY INSTALL CTA & 05. SUBSCRIPTION NOTICE -->
+        <div class="landing-pricing-cta-area">
+          <a class="landing-pricing-main-cta" href="#pricing-store-links" data-common-cta role="button">
+            무료 체험 시작하기
+          </a>
+          <p class="landing-pricing-cta-sub">무료 체험은 구독 방식 및 적용 조건에 따라 제공됩니다.</p>
+        </div>
+
+        <!-- 06. OFFICIAL STORE DOWNLOAD LINKS -->
         <div class="landing-pricing-store-area" id="pricing-store-links">
           <p class="landing-pricing-store-title">앱 다운로드</p>
           <div class="landing-pricing-store-btns">
@@ -1031,25 +1064,35 @@
           </div>
         </div>
 
-        <!-- 08. SERVICE INFORMATION & 09. EXISTING COMPLIANCE BOX -->
-        <div class="landing-pricing-info-card">
-          <div class="landing-pricing-info-header">
-            <h3 class="landing-pricing-info-title">서비스 이용 안내</h3>
-            <p class="landing-pricing-info-desc">
-              일부 기능은 FREE / PRO 이용 범위에 따라 제공됩니다.
-            </p>
-          </div>
+        <!-- 07. SERVICE INFORMATION & COMPLIANCE ACCORDION -->
+        <details class="landing-pricing-accordion">
+          <summary class="landing-pricing-accordion-summary">
+            <span class="landing-pricing-accordion-title">서비스 이용 및 구독 조건 안내</span>
+            <svg class="landing-pricing-accordion-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
 
-          <!-- 필수 고지 및 안내 주석 (기존 how-to-use에서 이전 보존) -->
-          <div class="compliance-box" style="margin-top: 28px;">
-            <p style="margin:0 0 6px;">
-              <strong>안내 고지:</strong> 현재 AI 자동 분석 기능은 제공하지 않습니다. 일부 사진·문자 인식 기능과 문서 전송 기능은 FREE/PRO 이용 범위가 다릅니다.
-            </p>
-            <p style="margin:0; font-size:12.5px; opacity:0.85;">
-              * 기능 구성은 제공된 ‘AI 견적 비서 사용 방법’ 자료 기준입니다. 화면 속 이름, 전화번호 및 주소는 예시입니다. 사진 인식 기능은 AI 챗봇·자동 분석 기능과 별개의 문자인식 기능입니다.
-            </p>
+          <div class="landing-pricing-accordion-body">
+            <ul class="landing-pricing-accordion-list">
+              <li>일부 기능은 FREE / PRO 이용 범위에 따라 제공됩니다.</li>
+              <li>무료 체험 적용 대상 및 구독·결제 조건은 앱 내 구독 화면에서 확인하실 수 있습니다.</li>
+              <li>할인율은 월간 정상 구독료 12개월 합계 대비 기준입니다.</li>
+            </ul>
+
+            <!-- 필수 고지 및 안내 주석 (기존 how-to-use에서 이전 보존) -->
+            <div class="compliance-box">
+              <p style="margin:0 0 6px;">
+                <strong>안내 고지:</strong> 현재 AI 자동 분석 기능은 제공하지 않습니다. 일부 사진·문자 인식 기능과 문서 전송 기능은 FREE/PRO 이용 범위가 다릅니다.
+              </p>
+              <p style="margin:0; font-size:12.5px; opacity:0.85;">
+                * 기능 구성은 제공된 ‘AI 견적 비서 사용 방법’ 자료 기준입니다. 화면 속 이름, 전화번호 및 주소는 예시입니다. 사진 인식 기능은 AI 챗봇·자동 분석 기능과 별개의 문자인식 기능입니다.
+              </p>
+            </div>
           </div>
-        </div>
+        </details>
+
+        <p class="landing-pricing-core-notice">현재 AI 자동 분석 기능은 제공하지 않습니다.</p>
       </div>
     </section>
 
@@ -1119,7 +1162,7 @@
           </p>
           <div class="landing-final-cta-actions">
             <a class="btn btn-primary landing-final-primary-btn" href="#pricing-store-links" data-common-cta role="button">
-              2주 무료로 앱 설치하기
+              최대 1개월 무료 체험하기
             </a>
             <a class="landing-final-support-link" href="support/">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1172,14 +1215,79 @@
        모바일 화면 하단 고정 Sticky CTA 바 (4060 터치 전환 최적화)
        ======================================================================== -->
   <div class="mobile-sticky-bar" aria-label="모바일 빠른 설치">
-    <button type="button" class="mobile-sticky-btn" data-common-cta aria-label="2주 무료로 앱 설치하기">
-      2주 무료로 앱 설치하기
+    <button type="button" class="mobile-sticky-btn" data-common-cta aria-label="최대 1개월 무료 체험하기">
+      최대 1개월 무료 체험하기
     </button>
   </div>
+
+  <!-- ========================================================================
+       STEP 17-B — 플로팅 무료 체험 프로모션 배너 (PC 우측 하단 / MO Sticky 상단)
+       ======================================================================== -->
+  <aside id="floating-promotion" class="landing-floating-promotion" role="region" aria-label="AI견적 비서 무료 체험 혜택 안내" aria-hidden="true">
+    <div class="fp-card">
+      <!-- 상단 라벨 & 닫기 버튼 -->
+      <div class="fp-top-row">
+        <span class="fp-label"><span class="fp-pc-only">AI견적 비서 · </span>무료 체험 혜택</span>
+        <button type="button" class="fp-close-btn" id="floating-promo-close" aria-label="무료 체험 혜택 안내 닫기">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 중앙 콘텐츠 (텍스트 + 3D 선물상자 오브젝트) -->
+      <div class="fp-body">
+        <!-- 모바일 배너 본문 터치 링크 (기존 data-common-cta 스마트 분기 재활용) -->
+        <a href="#pricing-store-links" class="fp-mobile-tap-link fp-mo-only" data-common-cta aria-label="무료 체험 혜택 확인 및 앱 설치하기"></a>
+
+        <div class="fp-copy">
+          <div class="fp-headline">PRO 2주 무료!</div>
+          <div class="fp-sub-benefit">연간 구독은 첫 1개월 무료</div>
+          <p class="fp-sub-desc fp-pc-only">직접 사용해 보고 결정하세요.</p>
+          <p class="fp-condition-mo fp-mo-only">첫 구독 시 적용</p>
+        </div>
+
+        <!-- 입체 선물상자 및 반짝임 장식 SVG (aria-hidden, pointer-events: none) -->
+        <div class="fp-visual" aria-hidden="true">
+          <div class="fp-glow"></div>
+          <svg class="fp-gift-svg" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="48" cy="82" rx="25" ry="5.5" fill="rgba(0, 0, 0, 0.35)"/>
+            <polygon points="22,42 48,54 48,79 22,67" fill="#2563EB"/>
+            <polygon points="74,42 48,54 48,79 74,67" fill="#60A5FA"/>
+            <polygon points="32,46.6 38,49.4 38,74.4 32,71.6" fill="#E2E8F0"/>
+            <polygon points="58,49.4 64,46.6 64,71.6 58,74.4" fill="#FFFFFF"/>
+            <polygon points="48,26 77,39 48,52 19,39" fill="#93C5FD"/>
+            <polygon points="19,39 48,52 48,57 19,44" fill="#1D4ED8"/>
+            <polygon points="77,39 48,52 48,57 77,44" fill="#3B82F6"/>
+            <polygon points="31,33.6 60,46.6 65,44.4 36,31.4" fill="#FBBF24"/>
+            <polygon points="65,33.6 36,46.6 31,44.4 60,31.4" fill="#F59E0B"/>
+            <path d="M48 37 C40 28, 33 32, 39 38 C43 41, 47 39, 48 37 Z" fill="#FDE68A"/>
+            <path d="M48 37 C56 28, 63 32, 57 38 C53 41, 49 39, 48 37 Z" fill="#FBBF24"/>
+            <circle cx="48" cy="38" r="3.2" fill="#F59E0B"/>
+            <path d="M16 24 L17.6 28.4 L22 30 L17.6 31.6 L16 36 L14.4 31.6 L10 30 L14.4 28.4 Z" fill="#FFFFFF" opacity="0.9"/>
+            <path d="M80 22 L81.3 25.7 L85 27 L81.3 28.3 L80 32 L78.7 28.3 L75 27 L78.7 25.7 Z" fill="#FDE68A" opacity="0.95"/>
+            <path d="M84 56 L85 59 L88 60 L85 61 L84 64 L83 61 L80 60 L83 59 Z" fill="#93C5FD" opacity="0.85"/>
+            <circle cx="13" cy="58" r="2" fill="#60A5FA" opacity="0.8"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 하단 CTA & 조건 안내 (PC 전용) -->
+      <div class="fp-footer fp-pc-only">
+        <a href="#pricing" class="fp-cta-btn" id="floating-promo-cta">
+          <span>무료 체험 시작하기</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <p class="fp-condition">첫 구독 시 적용 · 구독 방식별 혜택 상이</p>
+      </div>
+    </div>
+  </aside>
 
   <script src="config.js"></script>
   <script src="app.js"></script>
   <script src="landing-header.js"></script>
   <script src="landing-workflow.js" defer></script>
+  <script src="landing-promotion.js" defer></script>
 </body>
 </html>
