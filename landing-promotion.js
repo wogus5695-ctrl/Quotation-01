@@ -1,6 +1,6 @@
 /**
  * AI견적 비서 공식 홈페이지 — 플로팅 무료 체험 프로모션 (landing-promotion.js)
- * STEP 17-B: 스크롤 30% 트리거, 세션 닫기 유지, 일시 숨김(PRICING/FINAL/FOOTER/모바일 메뉴) 제어
+ * STEP 17-D: 스크롤 30% 최초 도달 후 수동 닫기(X) 전까지 지속 노출 (모바일 메뉴 오픈 시에만 일시 숨김)
  */
 (function () {
   'use strict';
@@ -15,17 +15,12 @@
     var closeBtn = document.getElementById('floating-promo-close');
     var pcCta = document.getElementById('floating-promo-cta');
     var pricingSection = document.getElementById('pricing');
-    var finalCtaSection = document.querySelector('.landing-final-cta-section');
-    var footerSection = document.querySelector('footer.compact-footer');
     var hamburgerBtn = document.querySelector('.landing-hamburger-btn');
     var mobileMenu = document.getElementById('landing-mobile-menu');
     var stickyBar = document.querySelector('.mobile-sticky-bar');
 
     var isDismissed = false;
     var hasReachedThreshold = false;
-    var isPricingVisible = false;
-    var isFinalVisible = false;
-    var isFooterVisible = false;
     var isMenuOpen = false;
     var scrollTicking = false;
 
@@ -63,14 +58,7 @@
       }
     }
 
-    // 3. 요소 뷰포트 진입 확인 (IntersectionObserver 미지원/즉시 계산 보조)
-    function isElementInViewport(el) {
-      if (!el) return false;
-      var rect = el.getBoundingClientRect();
-      return rect.top < window.innerHeight && rect.bottom > 0;
-    }
-
-    // 4. 모바일 메뉴 열림 상태 확인
+    // 3. 모바일 메뉴 열림 상태 확인 (유일한 일시 숨김 예외)
     function checkMenuState() {
       if (!hamburgerBtn || !mobileMenu) {
         isMenuOpen = false;
@@ -81,16 +69,10 @@
         (!mobileMenu.hidden && mobileMenu.classList.contains('is-open'));
     }
 
-    // 5. 최종 노출 여부 판정 및 DOM 반영 (포커스 강제 이동 없음)
+    // 4. 최종 노출 여부 판정 및 DOM 반영 (스크롤 30% 도달 이후 수동 닫기 전까지 계속 유지)
     function updateVisibility() {
       var isLowHeightLandscape = window.innerWidth <= 920 && window.innerHeight <= 480;
-      var shouldTempHide =
-        isPricingVisible ||
-        isFinalVisible ||
-        isFooterVisible ||
-        isMenuOpen ||
-        isLowHeightLandscape;
-
+      var shouldTempHide = isMenuOpen || isLowHeightLandscape;
       var shouldShow = !isDismissed && hasReachedThreshold && !shouldTempHide;
 
       if (shouldShow) {
@@ -106,7 +88,7 @@
       }
     }
 
-    // 6. 스크롤 진행률(30%) 체크
+    // 5. 스크롤 진행률(30%) 체크
     function checkScrollProgress() {
       if (isDismissed) return;
 
@@ -118,45 +100,17 @@
         }
       }
 
-      // 뷰포트 겹침 방지를 위한 실시간 섹션 상태 보정
-      if (pricingSection) isPricingVisible = isElementInViewport(pricingSection);
-      if (finalCtaSection) isFinalVisible = isElementInViewport(finalCtaSection);
-      if (footerSection) isFooterVisible = isElementInViewport(footerSection);
-
       updateVisibility();
     }
 
-    // 이미 닫힌 세션이면 이벤트 최소 등록
+    // 이미 닫힌 세션이면 숨김 유지 후 종료
     if (isDismissed) {
       promo.classList.remove('is-visible');
       promo.setAttribute('aria-hidden', 'true');
       return;
     }
 
-    // 7. IntersectionObserver로 일시 숨김 섹션 감시
-    if ('IntersectionObserver' in window) {
-      var sectionObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.target === pricingSection) {
-              isPricingVisible = entry.isIntersecting;
-            } else if (entry.target === finalCtaSection) {
-              isFinalVisible = entry.isIntersecting;
-            } else if (entry.target === footerSection) {
-              isFooterVisible = entry.isIntersecting;
-            }
-          });
-          updateVisibility();
-        },
-        { threshold: 0.02 }
-      );
-
-      if (pricingSection) sectionObserver.observe(pricingSection);
-      if (finalCtaSection) sectionObserver.observe(finalCtaSection);
-      if (footerSection) sectionObserver.observe(footerSection);
-    }
-
-    // 8. 모바일 햄버거 메뉴 열림/닫힘 감시
+    // 6. 모바일 햄버거 메뉴 열림/닫힘 감시 (열리면 숨김, 닫히면 재표시)
     if (hamburgerBtn && 'MutationObserver' in window) {
       var menuObserver = new MutationObserver(function () {
         checkMenuState();
@@ -165,7 +119,7 @@
       menuObserver.observe(hamburgerBtn, { attributes: true, attributeFilter: ['aria-expanded'] });
     }
 
-    // 9. 닫기 버튼 클릭 핸들러
+    // 7. 닫기 버튼 클릭 핸들러 (유일한 영구 닫기 트리거)
     if (closeBtn) {
       closeBtn.addEventListener('click', function (e) {
         e.preventDefault();
@@ -175,7 +129,7 @@
       });
     }
 
-    // 10. PC CTA 클릭 시 #pricing 부드러운 스크롤
+    // 8. PC CTA 클릭 시 #pricing 부드러운 스크롤
     if (pcCta) {
       pcCta.addEventListener('click', function (e) {
         if (pricingSection) {
@@ -188,7 +142,7 @@
       });
     }
 
-    // 11. 스크롤 및 리사이즈 리스너 (passive + rAF)
+    // 9. 스크롤 및 리사이즈 리스너 (passive + rAF)
     window.addEventListener(
       'scroll',
       function () {
@@ -217,7 +171,7 @@
       { passive: true }
     );
 
-    // 12. 초기 상태 동기화 (최초 진입 시 0%에서는 숨김 유지)
+    // 10. 초기 상태 동기화 (최초 진입 시 0%에서는 숨김 유지)
     syncStickyOffset();
     checkMenuState();
     checkScrollProgress();

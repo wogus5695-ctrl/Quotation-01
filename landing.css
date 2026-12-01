@@ -5694,40 +5694,56 @@
 }
 
 .landing-pricing-store-title {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 700;
-  color: #64748B;
-  margin: 0 0 12px;
+  color: #475569;
+  margin: 0 0 14px;
   letter-spacing: 0.2px;
 }
 
 .landing-pricing-store-btns {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
 .landing-pricing-store-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 0 20px;
-  height: 46px;
-  border-radius: 10px;
-  border: 1px solid #CBD5E1;
+  justify-content: center;
+  gap: 10px;
+  min-width: 190px;
+  padding: 0 26px;
+  height: 54px;
+  border-radius: 12px;
+  border: 1.5px solid #94A3B8;
   background: #FFFFFF;
-  color: #334155 !important;
-  font-size: 14.5px;
-  font-weight: 650;
+  color: #0F172A !important;
+  font-size: 15.5px;
+  font-weight: 700;
   text-decoration: none;
-  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
 }
 
-.landing-pricing-store-btn:hover {
-  border-color: #94A3B8;
-  background: #F8FAFC;
-  transform: translateY(-1px);
+.landing-pricing-store-btn:hover,
+.landing-pricing-store-btn:focus-visible {
+  border-color: #1D64F2;
+  background: #F4F8FF;
+  color: #1D64F2 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(29, 100, 242, 0.14);
+}
+
+.landing-pricing-store-btn:focus-visible {
+  outline: 2px solid #60A5FA;
+  outline-offset: 2px;
+}
+
+.landing-pricing-store-btn:active {
+  transform: translateY(0);
 }
 
 /* 07. Service Info & Compliance Accordion */
@@ -5935,13 +5951,21 @@
   }
 
   .landing-pricing-store-area {
-    margin-bottom: 22px;
+    margin-bottom: 24px;
+  }
+
+  .landing-pricing-store-btns {
+    gap: 10px;
+    max-width: 440px;
+    margin: 0 auto;
   }
 
   .landing-pricing-store-btn {
-    height: 42px;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 52px;
     padding: 0 16px;
-    font-size: 13.5px;
+    font-size: 15px;
   }
 
   .landing-pricing-accordion {
@@ -6009,6 +6033,18 @@
   .landing-pricing-main-cta {
     height: 48px;
     font-size: 15px;
+  }
+
+  .landing-pricing-store-btn {
+    height: 48px;
+    padding: 0 10px;
+    font-size: 13.5px;
+    gap: 6px;
+  }
+
+  .landing-pricing-store-btn svg {
+    width: 18px;
+    height: 18px;
   }
 
   .landing-pricing-accordion-summary {
@@ -6130,11 +6166,36 @@
    ========================================================================== */
 
 .landing-final-cta-section {
-  background: #1E242B !important;
-  padding: 104px 0;
+  background: #0F172A !important;
+  padding: 112px 0;
   position: relative;
   text-align: center;
   overflow: hidden;
+}
+
+.landing-final-cta-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+.landing-final-cta-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 23, 46, 0.78) 0%,
+    rgba(11, 23, 46, 0.85) 55%,
+    rgba(9, 19, 38, 0.92) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
 }
 
 .landing-final-cta-wrap {
@@ -6142,6 +6203,8 @@
   margin: 0 auto;
   padding: 0 24px;
   box-sizing: border-box;
+  position: relative;
+  z-index: 2;
 }
 
 .landing-final-cta-box {
@@ -6156,16 +6219,37 @@
   color: #60A5FA;
   letter-spacing: 1.5px;
   text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.landing-final-cta-badge-row {
   margin-bottom: 14px;
 }
 
+.landing-final-cta-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(96, 165, 250, 0.16);
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  color: #93C5FD;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
 .landing-final-cta-title {
-  font-size: clamp(28px, 4.2vw, 42px);
+  font-size: clamp(28px, 4.2vw, 44px);
   font-weight: 850;
   color: #FFFFFF;
   line-height: 1.25;
   margin: 0 0 16px;
   letter-spacing: -0.8px;
+  word-break: keep-all;
+}
+
+.landing-final-cta-highlight {
+  color: #60A5FA;
 }
 
 .landing-final-mo-only {
@@ -6173,11 +6257,12 @@
 }
 
 .landing-final-cta-subtitle {
-  font-size: clamp(15.5px, 2vw, 17.5px);
-  color: #94A3B8;
-  line-height: 1.6;
-  max-width: 520px;
-  margin: 0 auto 36px;
+  font-size: clamp(15.5px, 2vw, 18px);
+  color: #CBD5E1;
+  line-height: 1.62;
+  max-width: 540px;
+  margin: 0 auto 34px;
+  word-break: keep-all;
 }
 
 .landing-final-cta-actions {
@@ -6192,24 +6277,24 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  max-width: 360px;
-  height: 56px;
+  max-width: 380px;
+  height: 58px;
   background: #1D64F2 !important;
   color: #FFFFFF !important;
-  font-size: 17px;
-  font-weight: 750;
+  font-size: 17.5px;
+  font-weight: 800;
   border-radius: 12px;
   text-decoration: none;
   transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-  box-shadow: 0 4px 20px rgba(29, 100, 242, 0.4);
+  box-shadow: 0 8px 28px rgba(29, 100, 242, 0.52);
   box-sizing: border-box;
   border: none;
 }
 
 .landing-final-primary-btn:hover {
   background: #1550C7 !important;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 24px rgba(29, 100, 242, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(29, 100, 242, 0.62);
 }
 
 .landing-final-primary-btn:active {
@@ -6219,9 +6304,9 @@
 .landing-final-support-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: #94A3B8 !important;
-  font-size: 14.5px;
+  gap: 7px;
+  color: rgba(226, 232, 240, 0.78) !important;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   padding: 6px 12px;
@@ -6292,11 +6377,24 @@
   }
 
   .landing-final-cta-section {
-    padding: 72px 0;
+    padding: 76px 0;
+  }
+
+  .landing-final-cta-bg {
+    object-position: 72% 28%;
   }
 
   .landing-final-cta-wrap {
     padding: 0 20px;
+  }
+
+  .landing-final-cta-badge {
+    font-size: 12px;
+    padding: 4px 12px;
+  }
+
+  .landing-final-cta-subtitle {
+    margin: 0 auto 28px;
   }
 
   .landing-final-mo-only {
@@ -6305,8 +6403,8 @@
 
   .landing-final-primary-btn {
     max-width: 100%;
-    height: 52px;
-    font-size: 16px;
+    height: 54px;
+    font-size: 16.5px;
   }
 }
 
@@ -6343,16 +6441,24 @@
   }
 
   .landing-final-cta-section {
-    padding: 60px 0;
+    padding: 64px 0;
   }
 
   .landing-final-cta-wrap {
     padding: 0 14px;
   }
 
+  .landing-final-cta-title {
+    font-size: 25px;
+  }
+
+  .landing-final-cta-subtitle {
+    font-size: 14.5px;
+  }
+
   .landing-final-primary-btn {
-    height: 48px;
-    font-size: 15px;
+    height: 50px;
+    font-size: 15.5px;
   }
 }
 
